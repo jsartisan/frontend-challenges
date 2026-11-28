@@ -1,0 +1,11 @@
+difficulty: medium
+title: Browser History
+type: question
+template: typescript
+tags: typescript, browser-api, history, data-structure
+author:
+  github: jsartisan
+  name: Pawan Kumar
+  avatar_url: https://avatars.githubusercontent.com/u/6636360?v=4
+published_date: '2026-11-28'
+
