@@ -1,34 +1,34 @@
 /*
-  Code-native theme: a warm paper light mode and a dark editor mode.
+  Code-native theme: a white light mode and a dark editor mode.
   Primary is the test-runner green; categories use syntax-highlight colors.
 */
 :root {
-  --background: #f7f6f1;
+  --background: #ffffff;
   --foreground: #16181c;
 
-  --card: #efede5;
+  --card: #f6f7f8;
   --card-foreground: #16181c;
 
-  --popover: #fbfaf6;
+  --popover: #ffffff;
   --popover-foreground: #16181c;
 
   --primary: #127a3d;
   --primary-foreground: #ffffff;
 
-  --secondary: #efede5;
+  --secondary: #f3f4f6;
   --secondary-foreground: #16181c;
 
-  --muted: #efede5;
-  --muted-foreground: #6f7178;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7079;
 
-  --accent: #e8e6dc;
+  --accent: #eef0f2;
   --accent-foreground: #16181c;
 
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
 
-  --border: #dcdad2;
-  --input: #d2d0c6;
+  --border: #e4e6ea;
+  --input: #d9dce1;
   --ring: #127a3d;
 
   /* Syntax-highlight colors, used for categories and code accents */
@@ -47,13 +47,13 @@
   --chart-5: oklch(0.769 0.188 70.08);
 
   /* Sidebar colors */
-  --sidebar: #f1efe8;
+  --sidebar: #f9fafb;
   --sidebar-foreground: #16181c;
   --sidebar-primary: #127a3d;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8e6dc;
+  --sidebar-accent: #eef0f2;
   --sidebar-accent-foreground: #16181c;
-  --sidebar-border: #dcdad2;
+  --sidebar-border: #e4e6ea;
   --sidebar-ring: #127a3d;
 }
 
