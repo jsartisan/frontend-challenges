@@ -1,9 +1,10 @@
 import dynamic from "next/dynamic";
 import { ChatBubbleIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
 
+import { cn } from "~/utils/helpers";
 import { Logo } from "~/shared/ui/Logo";
-import { FEEDBACK_URL, REPO } from "~/shared/config/paths";
 import { Skeleton } from "~/components/ui/skeleton";
+import { FEEDBACK_URL, REPO } from "~/shared/config/paths";
 import { Button, Icon, Link, LinkButton, Separator } from "~/components/ui";
 import { MenuTrigger, Menu, MenuItem } from "~/components/ui/dropdown-menu";
 
@@ -15,29 +16,31 @@ const CompletionStats = dynamic(() => import("~/features/header-completion-stats
   loading: () => <Skeleton className="size-8" />,
 });
 
+const navLink = "font-mono text-[13px] text-muted-foreground hover:text-foreground transition-colors";
+
 export function Header() {
   return (
     <>
-      <div className="border-border bg-background sticky top-0 z-30 w-full border-b bg-opacity-5 backdrop-blur-md transition-[background-color]">
+      <div className="border-border bg-background/80 sticky top-0 z-30 w-full border-b backdrop-blur-md transition-[background-color]">
         <div className="mx-auto px-4">
           <div className="h-(--navbar-height) flex items-center justify-between md:justify-start md:gap-4">
             <div className="flex items-center justify-start gap-3">
               <Logo />
               <SpotLight />
               <div className="hidden items-center gap-4 md:flex">
-                <Link href="/challenges" className="font-medium">
-                  Challenges
+                <Link href="/challenges" className={navLink}>
+                  challenges
                 </Link>
-                <Link href="/roadmaps" className="font-medium">
-                  Roadmaps
+                <Link href="/roadmaps" className={navLink}>
+                  roadmaps
                 </Link>
-                <Link href="/play" className="font-medium">
-                  Playground
+                <Link href="/play" className={navLink}>
+                  playground
                 </Link>
 
                 <MenuTrigger>
-                  <Button variant="ghost" size="sm" className="text-md -ms-1 py-0 font-medium">
-                    Submit
+                  <Button variant="ghost" size="sm" className={cn(navLink, "-ms-1 py-0")}>
+                    submit
                     <Icon name="caret-down" className="-me-1" />
                   </Button>
                   <Menu placement="bottom start">

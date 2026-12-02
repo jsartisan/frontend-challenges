@@ -1,15 +1,22 @@
 import { Card, Icon, Link } from "~/components/ui";
+import { Category } from "~/entities/category/model/types";
 import { mapCategoriesWithCount } from "~/entities/category/lib/mapCategoriesWithCount";
 
 type CategoryListProps = {
   categories: ReturnType<typeof mapCategoriesWithCount>;
 };
 
+const SYNTAX_COLOR: Record<Category, string> = {
+  javascript: "border-t-syntax-js",
+  react: "border-t-syntax-react",
+  css: "border-t-syntax-css",
+};
+
 export function CategoryList(props: CategoryListProps) {
   const { categories } = props;
 
   return (
-    <div className="mb-12 mt-12 grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
+    <div className="mb-12 grid gap-4 sm:grid-cols-3">
       {categories.map((category) => (
         <Link
           prefetch={false}
@@ -17,11 +24,13 @@ export function CategoryList(props: CategoryListProps) {
           className="rounded"
           key={`category-${category.name}`}
         >
-          <Card className="hover:bg-accent flex items-center gap-3 p-3">
+          <Card
+            className={`hover:bg-accent flex items-center gap-3 border-t-2 p-4 transition-colors ${SYNTAX_COLOR[category.name]}`}
+          >
             <Icon name={`${category.name}-color`} size="lg" />
             <div>
-              <h3 className="text-lg font-bold capitalize">{category.name === "css" ? "CSS" : category.name}</h3>
-              <p className="text-muted-foreground">{category.challengesCount} Challenges</p>
+              <h3 className="font-mono text-base font-bold">{category.name}/</h3>
+              <p className="text-muted-foreground font-mono text-xs">{category.challengesCount} challenges</p>
             </div>
           </Card>
         </Link>

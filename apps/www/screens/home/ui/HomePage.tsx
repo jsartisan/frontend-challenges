@@ -16,9 +16,9 @@ export async function HomePage() {
     <>
       <Hero />
       <CategoryList categories={categories} />
-      <div className="flex gap-8 py-4">
-        <RecentlyAddedChallenges challenges={sortedChallenges} className="flex-grow" />
-        <Leaderboard className="w-4/12" />
+      <div className="flex flex-col gap-10 py-4 md:flex-row md:gap-8">
+        <RecentlyAddedChallenges challenges={sortedChallenges} className="min-w-0 flex-grow" />
+        <Leaderboard className="md:w-4/12" />
       </div>
       <Community />
     </>
