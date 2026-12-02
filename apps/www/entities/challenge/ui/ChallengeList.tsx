@@ -20,9 +20,8 @@ export function ChallengeList(props: ChallengeListProps) {
   if (challenges.length === 0) {
     return (
       <div className={cn("flex flex-col justify-center gap-2 py-20 text-center")}>
-        <p className="text-muted-foreground font-mono text-sm">0 results</p>
-        <p className="text-lg font-semibold">No challenges for the applied filters.</p>
-        <p className="text-muted-foreground text-sm">Try with different filters.</p>
+        <p className="text-lg font-semibold">No challenges found</p>
+        <p className="text-muted-foreground text-sm">Remove a filter or try another search.</p>
       </div>
     );
   }
@@ -38,17 +37,14 @@ export function ChallengeList(props: ChallengeListProps) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <div
-        role="list"
-        className="border-border bg-card divide-border flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border"
-      >
+    <div className="flex flex-col">
+      <div role="list" className="divide-border flex flex-col divide-y divide-dashed">
         {challenges.map((challenge) => (
           <ChallengeListItem variant={variant} key={challenge.path} challenge={challenge} showTypeIcon={showTypeIcon} />
         ))}
       </div>
-      <p className="text-muted-foreground hidden font-mono text-xs md:block">
-        <kbd>j</kbd>/<kbd>k</kbd> to move · <kbd>enter</kbd> to open
+      <p className="text-muted-foreground mt-3 hidden font-mono text-[11px] md:block">
+        j/k to move · enter to open · / to search
       </p>
     </div>
   );

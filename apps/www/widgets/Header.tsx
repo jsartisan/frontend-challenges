@@ -4,8 +4,9 @@ import { ChatBubbleIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
 import { cn } from "~/utils/helpers";
 import { Logo } from "~/shared/ui/Logo";
 import { Skeleton } from "~/components/ui/skeleton";
+import { HeaderNavLink } from "~/widgets/HeaderNavLink";
 import { FEEDBACK_URL, REPO } from "~/shared/config/paths";
-import { Button, Icon, Link, LinkButton, Separator } from "~/components/ui";
+import { Button, Icon, LinkButton, Separator } from "~/components/ui";
 import { MenuTrigger, Menu, MenuItem } from "~/components/ui/dropdown-menu";
 
 const SpotLight = dynamic(() => import("~/widgets/Spotlight").then((mod) => mod.Spotlight), {
@@ -16,7 +17,7 @@ const CompletionStats = dynamic(() => import("~/features/header-completion-stats
   loading: () => <Skeleton className="size-8" />,
 });
 
-const navLink = "font-mono text-[13px] text-muted-foreground hover:text-foreground transition-colors";
+const navLink = "font-mono text-xs text-muted-foreground hover:text-foreground transition-colors";
 
 export function Header() {
   return (
@@ -28,19 +29,13 @@ export function Header() {
               <Logo />
               <SpotLight />
               <div className="hidden items-center gap-4 md:flex">
-                <Link href="/challenges" className={navLink}>
-                  challenges
-                </Link>
-                <Link href="/roadmaps" className={navLink}>
-                  roadmaps
-                </Link>
-                <Link href="/play" className={navLink}>
-                  playground
-                </Link>
+                <HeaderNavLink href="/challenges">~/challenges</HeaderNavLink>
+                <HeaderNavLink href="/roadmaps">~/roadmaps</HeaderNavLink>
+                <HeaderNavLink href="/play">~/playground</HeaderNavLink>
 
                 <MenuTrigger>
-                  <Button variant="ghost" size="sm" className={cn(navLink, "-ms-1 py-0")}>
-                    submit
+                  <Button variant="ghost" size="sm" className={cn(navLink, "-ms-1 py-0 font-normal")}>
+                    ~/submit
                     <Icon name="caret-down" className="-me-1" />
                   </Button>
                   <Menu placement="bottom start">
@@ -75,7 +70,7 @@ export function Header() {
                 aria-label="Send feedback"
               >
                 <ChatBubbleIcon />
-                <span className="hidden sm:inline">Feedback</span>
+                <span className="hidden font-mono text-xs sm:inline">feedback</span>
               </LinkButton>
               <CompletionStats />
               <Separator orientation="vertical" className="mx-1 hidden md:flex" />

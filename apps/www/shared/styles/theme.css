@@ -1,43 +1,43 @@
 /*
-  Code-native theme: a dark editor ground with a warm "paper" light mode.
+  Code-native theme: a warm paper light mode and a dark editor mode.
   Primary is the test-runner green; categories use syntax-highlight colors.
 */
 :root {
-  --background: oklch(0.975 0.006 95);
-  --foreground: oklch(0.2 0.008 260);
+  --background: #f7f6f1;
+  --foreground: #16181c;
 
-  --card: oklch(0.99 0.004 95);
-  --card-foreground: oklch(0.2 0.008 260);
+  --card: #efede5;
+  --card-foreground: #16181c;
 
-  --popover: oklch(0.99 0.004 95);
-  --popover-foreground: oklch(0.2 0.008 260);
+  --popover: #fbfaf6;
+  --popover-foreground: #16181c;
 
-  --primary: oklch(0.5 0.13 150);
-  --primary-foreground: oklch(0.99 0 0);
+  --primary: #127a3d;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.94 0.008 95);
-  --secondary-foreground: oklch(0.25 0.008 260);
+  --secondary: #efede5;
+  --secondary-foreground: #16181c;
 
-  --muted: oklch(0.94 0.008 95);
-  --muted-foreground: oklch(0.5 0.01 260);
+  --muted: #efede5;
+  --muted-foreground: #6f7178;
 
-  --accent: oklch(0.93 0.01 95);
-  --accent-foreground: oklch(0.2 0.008 260);
+  --accent: #e8e6dc;
+  --accent-foreground: #16181c;
 
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
 
-  --border: oklch(0.89 0.01 95);
-  --input: oklch(0.87 0.01 95);
-  --ring: oklch(0.5 0.13 150);
+  --border: #dcdad2;
+  --input: #d2d0c6;
+  --ring: #127a3d;
 
   /* Syntax-highlight colors, used for categories and code accents */
-  --syntax-js: oklch(0.58 0.13 80);
-  --syntax-ts: oklch(0.5 0.15 255);
-  --syntax-react: oklch(0.55 0.1 215);
-  --syntax-css: oklch(0.52 0.17 290);
-  --syntax-string: oklch(0.5 0.13 150);
-  --syntax-keyword: oklch(0.5 0.18 340);
+  --syntax-js: #9a6a00;
+  --syntax-ts: #2457c5;
+  --syntax-react: #0a7c95;
+  --syntax-css: #2457c5;
+  --syntax-string: #127a3d;
+  --syntax-keyword: #a3238f;
 
   /* Chart colors */
   --chart-1: oklch(0.646 0.222 41.116);
@@ -47,14 +47,14 @@
   --chart-5: oklch(0.769 0.188 70.08);
 
   /* Sidebar colors */
-  --sidebar: oklch(0.96 0.007 95);
-  --sidebar-foreground: oklch(0.2 0.008 260);
-  --sidebar-primary: oklch(0.5 0.13 150);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.93 0.01 95);
-  --sidebar-accent-foreground: oklch(0.2 0.008 260);
-  --sidebar-border: oklch(0.89 0.01 95);
-  --sidebar-ring: oklch(0.5 0.13 150);
+  --sidebar: #f1efe8;
+  --sidebar-foreground: #16181c;
+  --sidebar-primary: #127a3d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8e6dc;
+  --sidebar-accent-foreground: #16181c;
+  --sidebar-border: #dcdad2;
+  --sidebar-ring: #127a3d;
 }
 
 @theme inline {
@@ -100,40 +100,40 @@
 }
 
 .dark {
-  --background: oklch(0.155 0.008 255);
-  --foreground: oklch(0.9 0.008 255);
+  --background: #0b0d10;
+  --foreground: #d9dee5;
 
-  --card: oklch(0.185 0.01 255);
-  --card-foreground: oklch(0.9 0.008 255);
+  --card: #11151a;
+  --card-foreground: #d9dee5;
 
-  --popover: oklch(0.2 0.01 255);
-  --popover-foreground: oklch(0.9 0.008 255);
+  --popover: #11151a;
+  --popover-foreground: #d9dee5;
 
-  --primary: oklch(0.82 0.17 150);
-  --primary-foreground: oklch(0.2 0.05 150);
+  --primary: #5ee38b;
+  --primary-foreground: #062411;
 
-  --secondary: oklch(0.23 0.01 255);
-  --secondary-foreground: oklch(0.9 0.008 255);
+  --secondary: #161b21;
+  --secondary-foreground: #d9dee5;
 
-  --muted: oklch(0.23 0.01 255);
-  --muted-foreground: oklch(0.64 0.012 255);
+  --muted: #161b21;
+  --muted-foreground: #7d8590;
 
-  --accent: oklch(0.24 0.012 255);
-  --accent-foreground: oklch(0.95 0.008 255);
+  --accent: #161b21;
+  --accent-foreground: #e6ebf2;
 
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
 
-  --border: oklch(0.26 0.012 255);
-  --input: oklch(0.3 0.012 255);
-  --ring: oklch(0.82 0.17 150);
+  --border: #1c2128;
+  --input: #262c34;
+  --ring: #5ee38b;
 
-  --syntax-js: oklch(0.86 0.15 95);
-  --syntax-ts: oklch(0.74 0.12 255);
-  --syntax-react: oklch(0.82 0.11 210);
-  --syntax-css: oklch(0.75 0.13 295);
-  --syntax-string: oklch(0.82 0.17 150);
-  --syntax-keyword: oklch(0.75 0.15 340);
+  --syntax-js: #f5d04a;
+  --syntax-ts: #7aa7ff;
+  --syntax-react: #5ad6f0;
+  --syntax-css: #7aa7ff;
+  --syntax-string: #5ee38b;
+  --syntax-keyword: #e58be0;
 
   /* Chart colors */
   --chart-1: oklch(0.488 0.243 264.376);
@@ -143,14 +143,14 @@
   --chart-5: oklch(0.645 0.246 16.439);
 
   /* Sidebar colors */
-  --sidebar: oklch(0.17 0.009 255);
-  --sidebar-foreground: oklch(0.9 0.008 255);
-  --sidebar-primary: oklch(0.82 0.17 150);
-  --sidebar-primary-foreground: oklch(0.2 0.05 150);
-  --sidebar-accent: oklch(0.24 0.012 255);
-  --sidebar-accent-foreground: oklch(0.95 0.008 255);
-  --sidebar-border: oklch(0.26 0.012 255);
-  --sidebar-ring: oklch(0.82 0.17 150);
+  --sidebar: #0e1114;
+  --sidebar-foreground: #d9dee5;
+  --sidebar-primary: #5ee38b;
+  --sidebar-primary-foreground: #062411;
+  --sidebar-accent: #161b21;
+  --sidebar-accent-foreground: #e6ebf2;
+  --sidebar-border: #1c2128;
+  --sidebar-ring: #5ee38b;
 
   /* Domain-specific colors - Difficulty levels (dark mode) */
   --color-bg-easy-subtle: color-mix(in srgb, var(--color-green-100), 80% black);

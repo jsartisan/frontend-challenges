@@ -1,41 +1,38 @@
-import { REPO } from "~/shared/config/paths";
-import { Icon, LinkButton } from "~/components/ui";
+import { LinkButton } from "~/components/ui";
 
 import { TestRunTerminal } from "./TestRunTerminal";
 
-export function Hero() {
+type HeroProps = {
+  challengesCount: number;
+};
+
+export function Hero(props: HeroProps) {
+  const { challengesCount } = props;
+  const roundedCount = Math.floor(challengesCount / 10) * 10;
+
   return (
-    <div className="grid items-center gap-10 pb-12 pt-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:pb-16 md:pt-10">
+    <div className="grid items-center gap-10 pb-12 pt-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:pb-16 md:pt-2">
       <div className="flex flex-col items-start gap-5">
-        <a
-          href={REPO}
-          target="_blank"
-          rel="noreferrer"
-          className="border-border text-muted-foreground hover:text-foreground inline-flex items-center gap-2 rounded border px-2 py-1 font-mono text-xs transition-colors"
-        >
-          <span className="text-primary">●</span>
-          open source · star us on GitHub
-        </a>
-        <h1 className="font-mono text-3xl font-extrabold leading-[1.1] tracking-tight md:text-[2.75rem]">
-          Frontend Interview Questions <span className="text-primary">&amp;</span> Coding Challenges
+        {/* Keyword H1 kept for search (see SEO log); the display line below carries the look. */}
+        <h1 className="text-muted-foreground font-mono text-xs md:text-sm">
+          {"// "}Frontend Interview Questions & Coding Challenges
         </h1>
-        <p className="text-muted-foreground max-w-xl text-base leading-relaxed">
-          Your playground for frontend mastery. Practice JavaScript, React and CSS interview questions as coding
-          challenges you solve in the browser, with tests to check your answer. It&apos;s free and open source.
+        <p className="font-mono text-5xl font-extrabold leading-[1.08] tracking-tight md:text-6xl">
+          Write it.
+          <br />
+          Run it.
+          <br />
+          <span className="text-primary">Pass it.</span>
         </p>
-        <div className="flex flex-wrap gap-3">
-          <LinkButton size="lg" variant="primary" href="/challenges" className="font-mono">
-            $ start solving
+        <p className="text-muted-foreground max-w-md text-base leading-relaxed md:text-lg">
+          {roundedCount}+ frontend interview challenges with real test suites. Keyboard first, no setup.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <LinkButton size="lg" variant="primary" href="/challenges/1-rtl-icon" className="rounded font-mono font-bold">
+            $ start
           </LinkButton>
-          <LinkButton
-            size="lg"
-            variant="secondary"
-            className="flex gap-2 font-mono"
-            href={REPO}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon name="github" /> github
+          <LinkButton size="lg" variant="secondary" href="/challenges" className="rounded font-mono">
+            browse --all
           </LinkButton>
         </div>
       </div>
