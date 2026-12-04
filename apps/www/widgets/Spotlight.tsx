@@ -28,6 +28,15 @@ export function Spotlight() {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setOpen((open) => !open);
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      const isTyping = target?.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "");
+
+      if (e.key === "/" && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setOpen(true);
       }
     };
 
@@ -55,9 +64,9 @@ export function Spotlight() {
         className="shadow-input ring-border active:shadow-input active:bg-accent hidden border-none ring-1 md:flex"
         onPress={() => setOpen(true)}
       >
-        <span className="text-foreground hidden text-sm lg:inline-flex">Search...</span>
+        <span className="text-muted-foreground hidden font-mono text-xs lg:inline-flex">search</span>
         <kbd className="border-border bg-muted pointer-events-none ml-8 h-4 select-none items-center gap-1 rounded-sm px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex">
-          <span className="text-xs">⌘</span>K
+          /
         </kbd>
       </Button>
       <Command>
