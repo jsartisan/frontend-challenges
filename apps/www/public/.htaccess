@@ -1,0 +1,30 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTP_HOST} !^frontend-challenges\.pawan\.dev$ [NC]
+  RewriteRule ^ https://frontend-challenges.pawan.dev%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{THE_REQUEST} ^\S+\s(/[^?\s]*[^/?\s])/(\?\S*)?\s
+  RewriteCond %{DOCUMENT_ROOT}%1.html -f
+  RewriteRule ^ https://frontend-challenges.pawan.dev%1 [L,R=301]
+
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
