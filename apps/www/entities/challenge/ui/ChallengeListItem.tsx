@@ -1,15 +1,14 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { Card } from "~/components/ui/card";
+import { Link } from "~/components/ui/link";
+import { IconButton } from "~/components/ui/icon-button";
+import { Badge, BadgeProps } from "~/components/ui/badge";
 import { ChallengeSlim } from "~/entities/challenge/model/types";
+import { DifficultyMeter } from "~/entities/challenge/ui/DifficultyMeter";
 import { useCompletions } from "~/entities/completions/hooks/useCompletions";
 import { createCompletion } from "~/entities/completions/api/createCompletions";
 import { deleteCompletion } from "~/entities/completions/api/deleteCompletions";
-import { Badge, BadgeProps } from "~/components/ui/badge";
-import { Card } from "~/components/ui/card";
-import { Icon, IconProps } from "~/components/ui/icon";
-import { IconButton } from "~/components/ui/icon-button";
-import { Link } from "~/components/ui/link";
-import { Tooltip, TooltipTrigger } from "~/components/ui/tooltip";
 
 export type ChallengeListItemProps = {
   challenge: ChallengeSlim;
@@ -47,75 +46,39 @@ function ChallengeListItem(props: ChallengeListItemProps) {
     );
   }
 
+  const slug = challenge.path.replace(/^\d+-/, "");
+  const tags = challenge.info.en?.tags?.filter((tag) => tag !== challenge.category).slice(0, 2);
+
   return (
-    <Card
-      className="group/challenge flex px-4 py-3 md:px-4"
+    <div
+      className="group/challenge focus-within:bg-primary/10 hover:bg-primary/5 -mx-2 flex items-center gap-3 rounded px-2 py-1.5 font-mono text-[13px] transition-colors"
       data-completed={isCompleted ? "true" : undefined}
       role="listitem"
     >
-      <div className="flex grow flex-col gap-2">
-        <div className="space-y-1">
-          <div className="flex items-center space-x-2">
-            <Link
-              prefetch={false}
-              className="text-primary text-base font-medium hover:underline"
-              href={`/challenges/${challenge.path}`}
-            >
-              {challenge.info.en?.title}
-            </Link>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-xs">#{challenge.no}</span>
-          {showTypeIcon && (
-            <TooltipTrigger delay={300}>
-              <Badge variant={challenge.type == "question" ? "question" : "quiz"} className="px-1">
-                <Icon name={challenge.type === "question" ? "code" : "file-text"} size="sm" />
-              </Badge>
-              <Tooltip placement="bottom" className="capitalize">
-                {challenge.type}
-              </Tooltip>
-            </TooltipTrigger>
-          )}
-          <div className="flex items-center gap-2">
-            <Badge variant={challenge.difficulty as BadgeProps["variant"]}>{challenge.difficulty}</Badge>
-            {challenge.info.en?.tags?.map((tag, index) => (
-              <Badge key={index} variant="secondary" className="w-max">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-          {challenge.type === "question" && (
-            <div className="flex items-center gap-1">
-              {challenge.templatesAvailable.map((framework) => {
-                return (
-                  <TooltipTrigger key={framework} delay={300}>
-                    <span>
-                      <Icon size="default" name={`${framework}-color` as IconProps["name"]} />
-                    </span>
-                    <Tooltip>Available in {framework}</Tooltip>
-                  </TooltipTrigger>
-                );
-              })}
-            </div>
-          )}
-        </div>
-        {/* <p className="text-sm text-(--color-fg-neutral-subtle)">{challenge.info.en?.excerpt}</p> */}
-      </div>
-      <div className="hidden items-center sm:flex">
-        <IconButton
-          onPress={onMarkComplete}
-          variant="ghost"
-          className="text-muted-foreground/60 hover:bg-transparent active:bg-transparent [&>svg]:size-6"
-          size="lg"
-        >
-          <Icon
-            name={isCompleted ? "check" : "check-circle"}
-            className="group-data-completed/challenge:bg-(--color-bg-positive) group-data-completed/challenge:text-(--color-fg-on-positive) rounded-full"
-          />
-        </IconButton>
-      </div>
-    </Card>
+      <IconButton
+        onPress={onMarkComplete}
+        variant="ghost"
+        size="sm"
+        aria-label={isCompleted ? "Mark as not solved" : "Mark as solved"}
+        className="text-muted-foreground group-data-completed/challenge:text-primary size-6 shrink-0 font-mono text-sm hover:bg-transparent active:bg-transparent"
+      >
+        {isCompleted ? "✓" : "○"}
+      </IconButton>
+      <Link
+        prefetch={false}
+        data-challenge-link=""
+        title={challenge.info.en?.title}
+        className="text-foreground hover:text-primary min-w-0 grow truncate outline-none"
+        href={`/challenges/${challenge.path}`}
+      >
+        {slug}
+      </Link>
+      {showTypeIcon && challenge.type !== "question" && (
+        <span className="text-muted-foreground shrink-0 text-xs">[{challenge.type}]</span>
+      )}
+      <span className="text-muted-foreground hidden shrink-0 text-xs sm:inline">{tags?.join(" ")}</span>
+      <DifficultyMeter difficulty={challenge.difficulty} className="shrink-0" />
+    </div>
   );
 }
 
