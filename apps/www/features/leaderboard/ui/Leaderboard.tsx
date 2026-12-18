@@ -11,10 +11,7 @@ export function Leaderboard(props: LeaderboardProps) {
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      <div className="flex flex-col gap-1">
-        <h3 className="text-xl font-bold">🏆 Leaderboard</h3>
-        <p className="text-muted-foreground">The top contributors 🌟</p>
-      </div>
+      <h2 className="border-border text-muted-foreground border-b pb-2.5 font-mono text-xs">~/leaderboard</h2>
       <TopLeaderboardUserList />
     </div>
   );
