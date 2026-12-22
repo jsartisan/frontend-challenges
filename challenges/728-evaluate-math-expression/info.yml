@@ -1,0 +1,11 @@
+difficulty: medium
+title: Evaluate Math Expression
+type: question
+template: typescript
+tags: javascript, string, parsing
+author:
+  github: jsartisan
+  name: Pawan Kumar
+  avatar_url: https://avatars.githubusercontent.com/u/6636360?v=4
+published_date: '2026-12-22'
+
