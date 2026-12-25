@@ -1,35 +1,43 @@
 /*
-  shadcn/ui "neutral" base color (https://ui.shadcn.com/themes), with the
-  brand blue kept as primary and ring.
+  Code-native theme: a white light mode and a dark editor mode.
+  Primary is the test-runner green; categories use syntax-highlight colors.
 */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: #ffffff;
+  --foreground: #16181c;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card: #f6f7f8;
+  --card-foreground: #16181c;
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --popover: #ffffff;
+  --popover-foreground: #16181c;
 
-  --primary: var(--color-blue-500);
-  --primary-foreground: oklch(1 0 0);
+  --primary: #127a3d;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
+  --secondary: #f3f4f6;
+  --secondary-foreground: #16181c;
 
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7079;
 
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --accent: #eef0f2;
+  --accent-foreground: #16181c;
 
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
 
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: var(--color-blue-500);
+  --border: #e4e6ea;
+  --input: #d9dce1;
+  --ring: #127a3d;
+
+  /* Syntax-highlight colors, used for categories and code accents */
+  --syntax-js: #9a6a00;
+  --syntax-ts: #2457c5;
+  --syntax-react: #0a7c95;
+  --syntax-css: #2457c5;
+  --syntax-string: #127a3d;
+  --syntax-keyword: #a3238f;
 
   /* Chart colors */
   --chart-1: oklch(0.646 0.222 41.116);
@@ -39,14 +47,14 @@
   --chart-5: oklch(0.769 0.188 70.08);
 
   /* Sidebar colors */
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: var(--color-blue-500);
+  --sidebar: #f9fafb;
+  --sidebar-foreground: #16181c;
+  --sidebar-primary: #127a3d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef0f2;
+  --sidebar-accent-foreground: #16181c;
+  --sidebar-border: #e4e6ea;
+  --sidebar-ring: #127a3d;
 }
 
 @theme inline {
@@ -92,33 +100,40 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --background: #0b0d10;
+  --foreground: #d9dee5;
 
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
+  --card: #11151a;
+  --card-foreground: #d9dee5;
 
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --popover: #11151a;
+  --popover-foreground: #d9dee5;
 
-  --primary: var(--color-blue-500);
-  --primary-foreground: oklch(1 0 0);
+  --primary: #5ee38b;
+  --primary-foreground: #062411;
 
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
+  --secondary: #161b21;
+  --secondary-foreground: #d9dee5;
 
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: #161b21;
+  --muted-foreground: #7d8590;
 
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --accent: #161b21;
+  --accent-foreground: #e6ebf2;
 
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
 
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: var(--color-blue-400);
+  --border: #1c2128;
+  --input: #262c34;
+  --ring: #5ee38b;
+
+  --syntax-js: #f5d04a;
+  --syntax-ts: #7aa7ff;
+  --syntax-react: #5ad6f0;
+  --syntax-css: #7aa7ff;
+  --syntax-string: #5ee38b;
+  --syntax-keyword: #e58be0;
 
   /* Chart colors */
   --chart-1: oklch(0.488 0.243 264.376);
@@ -128,14 +143,14 @@
   --chart-5: oklch(0.645 0.246 16.439);
 
   /* Sidebar colors */
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: var(--color-blue-400);
+  --sidebar: #0e1114;
+  --sidebar-foreground: #d9dee5;
+  --sidebar-primary: #5ee38b;
+  --sidebar-primary-foreground: #062411;
+  --sidebar-accent: #161b21;
+  --sidebar-accent-foreground: #e6ebf2;
+  --sidebar-border: #1c2128;
+  --sidebar-ring: #5ee38b;
 
   /* Domain-specific colors - Difficulty levels (dark mode) */
   --color-bg-easy-subtle: color-mix(in srgb, var(--color-green-100), 80% black);
