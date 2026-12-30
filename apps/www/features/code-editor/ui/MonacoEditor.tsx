@@ -2,6 +2,7 @@ import { useTheme } from "next-themes";
 import React, { useEffect } from "react";
 import Editor, { useMonaco } from "@monaco-editor/react";
 
+import { Icon } from "~/components/ui/icon";
 import { setLanguage } from "~/features/code-editor/lib/setLanguage";
 import { CodeFile, SupportedTemplates } from "~/entities/challenge/model/types";
 import { loadReactTypeDefinitions } from "~/features/code-editor/lib/loadReactTypeDefinitions";
@@ -75,12 +76,21 @@ export function MonacoEditor(props: MonacoEditorProps) {
     }
   }, [monaco, template]);
 
-  if (!monaco) return null;
+  // Monaco is fetched separately and takes a while on slow connections; say so instead of showing an empty box.
+  const loadingState = (
+    <div className="text-muted-foreground flex h-full items-center justify-center gap-2 text-sm" role="status">
+      <Icon name="spinner" className="animate-spin" />
+      Loading editor…
+    </div>
+  );
+
+  if (!monaco) return loadingState;
 
   return (
     <Editor
       width="100%"
       height="100%"
+      loading={loadingState}
       path={`${path}${file}`}
       language={setLanguage(file)}
       theme={`vs-${resolvedTheme}`}

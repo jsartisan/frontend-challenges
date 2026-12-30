@@ -50,15 +50,15 @@ export function SubmitQuizPage() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="h-[calc(100vh-var(--nav-top-offset))] p-4 text-sm">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="p-4 text-sm md:h-[calc(100vh-var(--nav-top-offset))]">
         <Tabs
           className="h-full w-full p-0"
           selectedKey={activeTab || "description"}
           onSelectionChange={(key) => setActiveTab(String(key))}
         >
           <TabsContent id="description" className="h-full flex-col p-0 [&:not([hidden])]:flex">
-            <DescriptionHeader form={form} setActiveTab={setActiveTab} />
-            <div className="mt-6 grid grow grid-cols-2 grid-rows-1 gap-6">
+            <DescriptionHeader title="Submit Quiz" form={form} setActiveTab={setActiveTab} />
+            <div className="mt-6 grid grow grid-cols-1 gap-6 md:grid-cols-2 md:grid-rows-1">
               <DescriptionFields form={form} />
               <Description form={form} />
             </div>

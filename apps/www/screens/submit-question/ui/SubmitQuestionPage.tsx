@@ -66,8 +66,8 @@ export function SubmitQuestionPage() {
             onSelectionChange={(key) => setActiveTab(String(key))}
           >
             <TabsContent id="description" className="h-full flex-col border-none p-0 [&:not([hidden])]:flex">
-              <DescriptionHeader form={form} setActiveTab={setActiveTab} />
-              <div className="mt-6 grid grow grid-cols-2 grid-rows-1 gap-6">
+              <DescriptionHeader title="Submit Question" form={form} setActiveTab={setActiveTab} />
+              <div className="mt-6 grid grow grid-cols-1 gap-6 md:grid-cols-2 md:grid-rows-1">
                 <DescriptionFields form={form} />
                 <Description form={form} />
               </div>

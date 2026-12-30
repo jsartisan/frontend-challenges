@@ -7,7 +7,7 @@ export default function Loading() {
         <div className="relative flex w-full items-end justify-between gap-3">
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-semibold">Submit Quiz</h1>
+              <h1 className="text-2xl font-semibold">Submit a new theory question</h1>
             </div>
             <Skeleton className="h-6 w-44" />
           </div>

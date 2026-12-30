@@ -53,7 +53,7 @@ function ChallengeListItem(props: ChallengeListItemProps) {
       data-completed={isCompleted ? "true" : undefined}
       role="listitem"
     >
-      <div className="flex grow flex-col gap-2">
+      <div className="flex min-w-0 grow flex-col gap-2">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
             <Link
@@ -65,7 +65,7 @@ function ChallengeListItem(props: ChallengeListItemProps) {
             </Link>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-muted-foreground text-xs">#{challenge.no}</span>
           {showTypeIcon && (
             <TooltipTrigger delay={300}>
@@ -77,7 +77,7 @@ function ChallengeListItem(props: ChallengeListItemProps) {
               </Tooltip>
             </TooltipTrigger>
           )}
-          <div className="flex items-center gap-2">
+          <div className="contents">
             <Badge variant={challenge.difficulty as BadgeProps["variant"]}>{challenge.difficulty}</Badge>
             {challenge.info.en?.tags?.map((tag, index) => (
               <Badge key={index} variant="secondary" className="w-max">
@@ -102,9 +102,10 @@ function ChallengeListItem(props: ChallengeListItemProps) {
         </div>
         {/* <p className="text-sm text-(--color-fg-neutral-subtle)">{challenge.info.en?.excerpt}</p> */}
       </div>
-      <div className="hidden items-center sm:flex">
+      <div className="-me-2 flex shrink-0 items-center sm:me-0">
         <IconButton
           onPress={onMarkComplete}
+          aria-label={isCompleted ? "Mark as incomplete" : "Mark as complete"}
           variant="ghost"
           className="text-muted-foreground/60 hover:bg-transparent active:bg-transparent [&>svg]:size-6"
           size="lg"

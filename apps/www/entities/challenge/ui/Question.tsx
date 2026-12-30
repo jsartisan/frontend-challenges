@@ -26,7 +26,7 @@ import { getChallengeAnalyticsProperties } from "../lib/getChallengeAnalyticsPro
 
 const Breadcrumb = dynamic(() => import("~/screens/challenge/ui/Breadcrumb").then((mod) => mod.Breadcrumb), {
   ssr: false,
-  loading: () => <Skeleton className="h-8 w-28" />,
+  loading: () => <Skeleton className="pointer-coarse:h-9 h-6 w-40" />,
 });
 
 const Preview = dynamic(() => import("~/features/code-editor/ui/Preview").then((mod) => mod.Preview), {

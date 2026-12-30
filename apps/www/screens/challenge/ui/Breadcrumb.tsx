@@ -53,7 +53,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
                     <Icon name="chevron-down" />
                   </IconButton>
                 </SheetTrigger>
-                <SheetContent side="left" className="w-5/12 overflow-auto">
+                <SheetContent side="left" className="w-[88vw] max-w-sm overflow-auto sm:w-5/12 sm:max-w-none">
                   <h3 className="text-2xl font-bold">Challenges</h3>
                   <div className="flex flex-col gap-2">
                     <div className="flex flex-col gap-2">
@@ -133,6 +133,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
           <IconButton
             variant="secondary"
             size="xs"
+            className="pointer-coarse:size-9"
             isDisabled={!previousChallenge}
             onPress={() => router.push(`/challenges/${previousChallenge.path}`)}
           >
@@ -141,6 +142,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
           <IconButton
             variant="secondary"
             size="xs"
+            className="pointer-coarse:size-9"
             isDisabled={!nextChallenge}
             onPress={() => router.push(`/challenges/${nextChallenge.path}`)}
           >

@@ -1,11 +1,11 @@
 import dynamic from "next/dynamic";
-import { ChatBubbleIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
+import { ChatBubbleIcon, GitHubLogoIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";
 
 import { Logo } from "~/shared/ui/Logo";
 import { Skeleton } from "~/components/ui/skeleton";
 import { FEEDBACK_URL, REPO } from "~/shared/config/paths";
 import { Button, Icon, Link, LinkButton, Separator } from "~/components/ui";
-import { MenuTrigger, Menu, MenuItem } from "~/components/ui/dropdown-menu";
+import { MenuTrigger, Menu, MenuItem, MenuSeparator } from "~/components/ui/dropdown-menu";
 
 const SpotLight = dynamic(() => import("~/widgets/Spotlight").then((mod) => mod.Spotlight), {
   loading: () => <Skeleton className="hidden h-8 w-20 md:flex" />,
@@ -21,8 +21,23 @@ export function Header() {
       <div className="border-border bg-background sticky top-0 z-30 w-full border-b bg-opacity-5 backdrop-blur-md transition-[background-color]">
         <div className="mx-auto px-4">
           <div className="h-(--navbar-height) flex items-center justify-between md:justify-start md:gap-4">
-            <div className="flex items-center justify-start gap-3">
-              <Logo />
+            <div className="flex items-center justify-start gap-1 md:gap-3">
+              <MenuTrigger>
+                <Button variant="ghost" size="icon" aria-label="Open navigation menu" className="-ms-2 md:hidden">
+                  <HamburgerMenuIcon />
+                </Button>
+                <Menu placement="bottom start" className="min-w-56">
+                  <MenuItem href="/challenges">Challenges</MenuItem>
+                  <MenuItem href="/roadmaps">Roadmaps</MenuItem>
+                  <MenuItem href="/play">Playground</MenuItem>
+                  <MenuItem href="/blog">Blog</MenuItem>
+                  <MenuSeparator />
+                  <MenuItem href="/submit/question">Submit a question</MenuItem>
+                  <MenuItem href="/submit/quiz">Submit a quiz</MenuItem>
+                  <MenuItem href="/submit/theory">Submit a theory question</MenuItem>
+                </Menu>
+              </MenuTrigger>
+              <Logo className="size-9 shrink-0 justify-center md:size-auto" />
               <SpotLight />
               <div className="hidden items-center gap-4 md:flex">
                 <Link href="/challenges" className="font-medium">
