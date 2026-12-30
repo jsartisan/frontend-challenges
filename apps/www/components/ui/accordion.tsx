@@ -1,7 +1,8 @@
-"use client"
+"use client";
 
-import React, { useContext } from "react"
-import { ChevronDown } from "lucide-react"
+import { tv } from "tailwind-variants";
+import React, { useContext } from "react";
+import { ChevronDown } from "lucide-react";
 import {
   Disclosure as AriaDisclosure,
   DisclosureGroup as AriaDisclosureGroup,
@@ -14,10 +15,9 @@ import {
   DisclosureGroupStateContext,
   DisclosureStateContext,
   Heading,
-} from "react-aria-components"
-import { tv } from "tailwind-variants"
+} from "react-aria-components";
 
-import { cn } from "~/utils/helpers"
+import { cn } from "~/utils/helpers";
 
 const disclosure = tv({
   base: "group",
@@ -26,7 +26,7 @@ const disclosure = tv({
       true: "border-b last:border-b-0",
     },
   },
-})
+});
 
 const disclosureButton = tv({
   base: "focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50",
@@ -35,7 +35,7 @@ const disclosureButton = tv({
       true: "pointer-events-none opacity-50",
     },
   },
-})
+});
 
 const chevron = tv({
   base: "text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200",
@@ -44,10 +44,10 @@ const chevron = tv({
       true: "rotate-180",
     },
   },
-})
+});
 
 export interface AccordionProps extends AriaDisclosureGroupProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function Accordion({ children, ...props }: AccordionProps) {
@@ -55,60 +55,55 @@ export function Accordion({ children, ...props }: AccordionProps) {
     <AriaDisclosureGroup {...props} data-slot="accordion">
       {children}
     </AriaDisclosureGroup>
-  )
+  );
 }
 
 export interface AccordionItemProps extends AriaDisclosureProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function AccordionItem({ children, ...props }: AccordionItemProps) {
-  const isInGroup = useContext(DisclosureGroupStateContext) !== null
+  const isInGroup = useContext(DisclosureGroupStateContext) !== null;
   return (
     <AriaDisclosure
       {...props}
       className={composeRenderProps(props.className, (className, renderProps) =>
-        disclosure({ ...renderProps, isInGroup, className })
+        disclosure({ ...renderProps, isInGroup, className }),
       )}
     >
       {children}
     </AriaDisclosure>
-  )
+  );
 }
 
 export interface AccordionTriggerProps {
-  children: React.ReactNode
-  className?: string
+  children: React.ReactNode;
+  className?: string;
 }
 
 export function AccordionTrigger({ children, className }: AccordionTriggerProps) {
-  const { isExpanded } = useContext(DisclosureStateContext)!
+  const { isExpanded } = useContext(DisclosureStateContext)!;
   return (
     <Heading className="flex">
-      <Button
-        slot="trigger"
-        className={(renderProps) => cn(disclosureButton({ ...renderProps }), className)}
-      >
+      <Button slot="trigger" className={(renderProps) => cn(disclosureButton({ ...renderProps }), className)}>
         {children}
         <ChevronDown aria-hidden className={chevron({ isExpanded })} />
       </Button>
     </Heading>
-  )
+  );
 }
 
 export interface AccordionContentProps extends AriaDisclosurePanelProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function AccordionContent({ children, ...props }: AccordionContentProps) {
   return (
     <AriaDisclosurePanel
       {...props}
-      className={
-        "h-(--disclosure-panel-height) overflow-hidden text-sm motion-safe:transition-[height]"
-      }
+      className={"h-(--disclosure-panel-height) overflow-hidden text-sm motion-safe:transition-[height]"}
     >
-      <div className={cn("pt-0 pb-4", props.className)}>{children}</div>
+      <div className={cn("pb-4 pt-0", props.className)}>{children}</div>
     </AriaDisclosurePanel>
-  )
+  );
 }

@@ -3,9 +3,9 @@
 import dynamic from "next/dynamic";
 
 import { Logo } from "~/shared/ui/Logo";
-import { FEEDBACK_URL } from "~/shared/config/paths";
 import { Icon, Link } from "~/components/ui";
 import { Skeleton } from "~/components/ui/skeleton";
+import { FEEDBACK_URL } from "~/shared/config/paths";
 
 const ThemeChanger = dynamic(() => import("~/widgets/ThemeChanger"), {
   loading: () => (

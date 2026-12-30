@@ -1,15 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { Card } from "~/components/ui/card";
+import { Link } from "~/components/ui/link";
+import { Icon, IconProps } from "~/components/ui/icon";
+import { IconButton } from "~/components/ui/icon-button";
+import { Badge, BadgeProps } from "~/components/ui/badge";
 import { ChallengeSlim } from "~/entities/challenge/model/types";
+import { Tooltip, TooltipTrigger } from "~/components/ui/tooltip";
 import { useCompletions } from "~/entities/completions/hooks/useCompletions";
 import { createCompletion } from "~/entities/completions/api/createCompletions";
 import { deleteCompletion } from "~/entities/completions/api/deleteCompletions";
-import { Badge, BadgeProps } from "~/components/ui/badge";
-import { Card } from "~/components/ui/card";
-import { Icon, IconProps } from "~/components/ui/icon";
-import { IconButton } from "~/components/ui/icon-button";
-import { Link } from "~/components/ui/link";
-import { Tooltip, TooltipTrigger } from "~/components/ui/tooltip";
 
 export type ChallengeListItemProps = {
   challenge: ChallengeSlim;

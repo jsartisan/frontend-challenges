@@ -1,17 +1,11 @@
-"use client"
+"use client";
 
-import {
-  composeRenderProps,
-  Link as RACLink,
-  LinkProps as RACLinkProps,
-} from "react-aria-components"
-import { VariantProps } from "tailwind-variants"
+import { VariantProps } from "tailwind-variants";
+import { composeRenderProps, Link as RACLink, LinkProps as RACLinkProps } from "react-aria-components";
 
-import { buttonVariants } from "./button"
+import { buttonVariants } from "./button";
 
-export interface LinkButtonProps
-  extends RACLinkProps,
-    VariantProps<typeof buttonVariants> {}
+export interface LinkButtonProps extends RACLinkProps, VariantProps<typeof buttonVariants> {}
 
 export function LinkButton(props: LinkButtonProps) {
   return (
@@ -23,8 +17,8 @@ export function LinkButton(props: LinkButtonProps) {
           className,
           variant: props.variant,
           size: props.size,
-        })
+        }),
       )}
     />
-  )
+  );
 }

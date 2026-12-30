@@ -1,17 +1,12 @@
 "use client";
 
-import { IconButton } from "~/components/ui";
-import { useAuth } from "~/features/auth/hooks/useAuth";
-import { signOut } from "~/features/auth/api/sign-out";
-import { Avatar, AvatarImage } from "~/components/ui/avatar";
-import {
-  MenuTrigger,
-  Menu,
-  MenuItem,
-  MenuSeparator,
-  MenuSection,
-} from "~/components/ui/dropdown-menu";
 import { Header } from "react-aria-components";
+
+import { IconButton } from "~/components/ui";
+import { signOut } from "~/features/auth/api/sign-out";
+import { useAuth } from "~/features/auth/hooks/useAuth";
+import { Avatar, AvatarImage } from "~/components/ui/avatar";
+import { MenuTrigger, Menu, MenuItem, MenuSeparator, MenuSection } from "~/components/ui/dropdown-menu";
 
 export function UserDropdown() {
   const auth = useAuth();

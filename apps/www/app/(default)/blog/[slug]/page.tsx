@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
-import { toDescription, createPageMetadata } from "~/shared/lib/seo";
 import { getAllBlogs, getBlogBySlug } from "~/entities/blog/api";
 import { BlogDetailPage } from "~/screens/blog/ui/BlogDetailPage";
+import { toDescription, createPageMetadata } from "~/shared/lib/seo";
 
 export function generateStaticParams() {
   const posts = getAllBlogs();

@@ -2,20 +2,14 @@ import * as React from "react";
 import { Check } from "lucide-react";
 import { DialogTrigger } from "react-aria-components";
 
+import { cn } from "~/utils/helpers";
+
 import { Icon } from "./icon";
 import { Badge } from "./badge";
 import { Button } from "./button";
-import { cn } from "~/utils/helpers";
-import { Separator } from "./separator";
 import { Popover } from "./popover";
-import {
-  Command,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-} from "./command";
+import { Separator } from "./separator";
+import { Command, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from "./command";
 
 interface MultiSelectProps {
   title?: string;
@@ -102,7 +96,12 @@ export function MultiSelect(props: MultiSelectProps) {
               <>
                 <CommandSeparator />
                 <CommandGroup>
-                  <CommandItem id="clear-filters" textValue="Clear filters" onAction={() => setSelectedValues([])} className="justify-center text-center">
+                  <CommandItem
+                    id="clear-filters"
+                    textValue="Clear filters"
+                    onAction={() => setSelectedValues([])}
+                    className="justify-center text-center"
+                  >
                     Clear filters
                   </CommandItem>
                 </CommandGroup>

@@ -59,7 +59,7 @@ export function FileExplorer() {
                 size="sm"
                 type="button"
                 className="invisible group-hover:visible"
-                onPress={(e) => {
+                onPress={() => {
                   deleteFile(filename);
                 }}
               >

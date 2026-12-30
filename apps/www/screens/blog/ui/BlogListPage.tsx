@@ -8,7 +8,7 @@ function BlogListPage() {
     <>
       <div className="flex flex-col gap-2 space-y-2">
         <div className="text-3xl font-bold">Blog</div>
-        <div className="w-2/4 leading-relaxed text-muted-foreground">
+        <div className="text-muted-foreground w-2/4 leading-relaxed">
           Learn about the latest frontend technologies and best practices.
         </div>
       </div>

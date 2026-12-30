@@ -1,12 +1,12 @@
 import { REPO } from "~/shared/config/paths";
-import { DEFAULT_LOCALE } from "~/shared/config/locale";
-import { SITE_NAME, SITE_DESCRIPTION } from "~/shared/lib/structuredData";
-import { absoluteUrl, toDescription } from "~/shared/lib/seo";
 import { CATEGORIES } from "~/entities/category";
 import { getRoadmaps } from "~/entities/roadmap/api";
+import { DEFAULT_LOCALE } from "~/shared/config/locale";
+import { absoluteUrl, toDescription } from "~/shared/lib/seo";
 import { getAllBlogs } from "~/entities/blog/api/getAllBlogs";
 import { getChallenges } from "~/entities/challenge/api/getChallenges";
 import { CATEGORY_METADATA } from "~/entities/category/config/metadata";
+import { SITE_NAME, SITE_DESCRIPTION } from "~/shared/lib/structuredData";
 import { filterChallengesByCategory } from "~/entities/category/api/getChallengesByCategory";
 
 const TYPE_LABEL: Record<string, string> = {
@@ -15,11 +15,11 @@ const TYPE_LABEL: Record<string, string> = {
   theory: "theory question",
 };
 
-const oneLine = (text: unknown) =>
+const oneLine = (text: string | number | null | undefined) =>
   String(text ?? "")
     .replace(/\s+/g, " ")
     .trim();
-const linkText = (text: unknown) => oneLine(text).replace(/([[\]])/g, "\\$1");
+const linkText = (text: string | number | null | undefined) => oneLine(text).replace(/([[\]])/g, "\\$1");
 const plural = (count: number, word: string, many = `${word}s`) => `${count} ${count === 1 ? word : many}`;
 const firstSentence = (text: string) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
 
@@ -61,7 +61,7 @@ export async function buildLlmsTxt(): Promise<string> {
 
     if (!count) continue;
 
-    const { title, description } = CATEGORY_METADATA[category];
+    const { description, title } = CATEGORY_METADATA[category];
 
     lines.push(
       `- [${title} challenges](${absoluteUrl(`/categories/${category}`)}): ${plural(count, "challenge")}. ${oneLine(description)}`,

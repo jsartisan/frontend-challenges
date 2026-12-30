@@ -10,6 +10,6 @@ function readCompletions(): number[] {
   }
 }
 
-export async function getCompletions() {
+export function getCompletions() {
   return { data: readCompletions().map((id) => ({ challengeId: id })) };
 }

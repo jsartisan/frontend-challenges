@@ -50,7 +50,7 @@ type PageMetadataInput = {
  * (page-level `openGraph` replaces the root layout one, so the image is repeated here).
  */
 export function createPageMetadata(input: PageMetadataInput): Metadata {
-  const { title, description, path, type = "website", publishedTime } = input;
+  const { description, path, publishedTime, title, type = "website" } = input;
   const url = absoluteUrl(path);
 
   return {

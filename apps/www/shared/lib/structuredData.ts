@@ -34,7 +34,9 @@ export function toIsoDate(value: unknown): string | undefined {
 
   if (us) return `${us[3]}-${us[1].padStart(2, "0")}-${us[2].padStart(2, "0")}`;
 
-  const date = value instanceof Date ? value : new Date(String(value));
+  if (!(value instanceof Date) && typeof value !== "string" && typeof value !== "number") return undefined;
+
+  const date = value instanceof Date ? value : new Date(value);
 
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10);
 }

@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { DialogTrigger } from "react-aria-components";
 
-import { Button } from "~/components/ui/button";
 import { Icon } from "~/components/ui/icon";
-import { useUiStore } from "~/shared/model/store";
-import { signInWithOAuth } from "~/features/auth/api/sign-in-with-oauth";
-import { Popover } from "~/components/ui/popover";
+import { Button } from "~/components/ui/button";
 import { Dialog } from "~/components/ui/dialog";
+import { useUiStore } from "~/shared/model/store";
+import { Popover } from "~/components/ui/popover";
+import { signInWithOAuth } from "~/features/auth/api/sign-in-with-oauth";
 
 export function SignInButton() {
   const ui = useUiStore();

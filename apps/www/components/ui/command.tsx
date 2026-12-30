@@ -33,14 +33,6 @@ interface CommandContextValue {
 
 const CommandContext = React.createContext<CommandContextValue | null>(null);
 
-function useCommandContext() {
-  const context = React.useContext(CommandContext);
-  if (!context) {
-    throw new Error("Command components must be used within a Command component");
-  }
-  return context;
-}
-
 interface CommandProps extends React.HTMLAttributes<HTMLDivElement> {
   value?: string;
   onValueChange?: (value: string) => void;
@@ -74,14 +66,12 @@ function CommandDialog({
   children,
   className,
   description = "Search for a command to run...",
-  showCloseButton = true,
   title = "Command Palette",
   ...props
 }: React.ComponentProps<typeof DialogTrigger> & {
   title?: string;
   description?: string;
   className?: string;
-  showCloseButton?: boolean;
 }) {
   return (
     <DialogTrigger {...props}>

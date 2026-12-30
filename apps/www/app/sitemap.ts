@@ -4,8 +4,8 @@ import type { ChallengeSlim } from "~/entities/challenge/model/types";
 
 import { absoluteUrl } from "~/shared/lib/seo";
 import { CATEGORIES } from "~/entities/category";
-import { toIsoDate } from "~/shared/lib/structuredData";
 import { getRoadmaps } from "~/entities/roadmap/api";
+import { toIsoDate } from "~/shared/lib/structuredData";
 import { DEFAULT_LOCALE } from "~/shared/config/locale";
 import { getAllBlogs } from "~/entities/blog/api/getAllBlogs";
 import { getChallenges } from "~/entities/challenge/api/getChallenges";
@@ -52,10 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/roadmaps"),
     entry("/blog", newestBlog),
     ...categories.map((category) =>
-      entry(
-        `/categories/${category}`,
-        latest(filterChallengesByCategory(challenges, category).map(challengeDate)),
-      ),
+      entry(`/categories/${category}`, latest(filterChallengesByCategory(challenges, category).map(challengeDate))),
     ),
     ...roadmaps.map((roadmap) =>
       entry(

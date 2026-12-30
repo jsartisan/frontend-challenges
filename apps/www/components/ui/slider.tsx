@@ -1,6 +1,7 @@
-"use client"
+"use client";
 
-import React from "react"
+import React from "react";
+import { tv } from "tailwind-variants";
 import {
   Slider as AriaSlider,
   SliderProps as AriaSliderProps,
@@ -8,11 +9,11 @@ import {
   SliderOutput,
   SliderThumb,
   SliderTrack,
-} from "react-aria-components"
-import { tv } from "tailwind-variants"
+} from "react-aria-components";
 
-import { cn, focusRing } from "~/utils/helpers"
-import { FieldLabel } from "./field"
+import { cn, focusRing } from "~/utils/helpers";
+
+import { FieldLabel } from "./field";
 
 const trackStyles = tv({
   base: "rounded-full bg-muted relative overflow-hidden",
@@ -26,7 +27,7 @@ const trackStyles = tv({
       true: "opacity-50",
     },
   },
-})
+});
 
 const rangeStyles = tv({
   base: "bg-primary absolute",
@@ -36,7 +37,7 @@ const rangeStyles = tv({
       vertical: "w-full",
     },
   },
-})
+});
 
 const thumbStyles = tv({
   extend: focusRing,
@@ -52,52 +53,42 @@ const thumbStyles = tv({
       true: "opacity-50 pointer-events-none",
     },
   },
-})
+});
 
 export interface SliderProps<T> extends AriaSliderProps<T> {
-  label?: string
-  thumbLabels?: string[]
+  label?: string;
+  thumbLabels?: string[];
 }
 
-export function Slider<T extends number | number[]>({
-  label,
-  thumbLabels,
-  ...props
-}: SliderProps<T>) {
+export function Slider<T extends number | number[]>({ label, thumbLabels, ...props }: SliderProps<T>) {
   return (
     <AriaSlider
       {...props}
       className={composeRenderProps(props.className, (className) =>
         cn(
           "orientation-horizontal:grid orientation-vertical:flex orientation-horizontal:w-64 grid-cols-[1fr_auto] flex-col items-center gap-2",
-          className
-        )
+          className,
+        ),
       )}
     >
       <FieldLabel>{label}</FieldLabel>
       <SliderOutput className="orientation-vertical:hidden text-muted-foreground text-sm font-medium">
-        {({ state }) =>
-          state.values.map((_, i) => state.getThumbValueLabel(i)).join(" – ")
-        }
+        {({ state }) => state.values.map((_, i) => state.getThumbValueLabel(i)).join(" – ")}
       </SliderOutput>
-      <SliderTrack className="group orientation-horizontal:h-6 orientation-vertical:w-6 orientation-vertical:h-64 col-span-2 flex items-center">
+      <SliderTrack className="orientation-horizontal:h-6 orientation-vertical:w-6 orientation-vertical:h-64 group col-span-2 flex items-center">
         {({ state, ...renderProps }) => {
-          const orientation = renderProps.orientation || "horizontal"
-          const isHorizontal = orientation === "horizontal"
-          const minValue = state.getThumbMinValue(0)
-          const maxValue = state.getThumbMaxValue(state.values.length - 1)
-          const range = maxValue - minValue
+          const orientation = renderProps.orientation || "horizontal";
+          const isHorizontal = orientation === "horizontal";
+          const minValue = state.getThumbMinValue(0);
+          const maxValue = state.getThumbMaxValue(state.values.length - 1);
+          const range = maxValue - minValue;
 
-          const fillStart =
-            state.values.length > 1
-              ? ((state.values[0] - minValue) / range) * 100
-              : 0
+          const fillStart = state.values.length > 1 ? ((state.values[0] - minValue) / range) * 100 : 0;
           const fillEnd =
             state.values.length > 1
-              ? ((state.values[state.values.length - 1] - minValue) / range) *
-                100
-              : ((state.values[0] - minValue) / range) * 100
-          const fillSize = fillEnd - fillStart
+              ? ((state.values[state.values.length - 1] - minValue) / range) * 100
+              : ((state.values[0] - minValue) / range) * 100;
+          const fillSize = fillEnd - fillStart;
 
           return (
             <>
@@ -112,17 +103,12 @@ export function Slider<T extends number | number[]>({
                 />
               </div>
               {state.values.map((_, i) => (
-                <SliderThumb
-                  key={i}
-                  index={i}
-                  aria-label={thumbLabels?.[i]}
-                  className={thumbStyles}
-                />
+                <SliderThumb key={i} index={i} aria-label={thumbLabels?.[i]} className={thumbStyles} />
               ))}
             </>
-          )
+          );
         }}
       </SliderTrack>
     </AriaSlider>
-  )
+  );
 }

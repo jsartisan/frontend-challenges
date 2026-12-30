@@ -1,6 +1,6 @@
+import { Select, SelectItem } from "~/components/ui/select";
 import { SupportedTemplates } from "~/entities/challenge/model/types";
 import { SUPPORTED_TEMPLATES } from "~/entities/challenge/model/constants";
-import { Select, SelectItem } from "~/components/ui/select";
 
 type TemplateChangerProps = {
   template: SupportedTemplates;

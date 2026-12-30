@@ -1,11 +1,7 @@
 import { Icon, IconButton } from "~/components/ui";
 import { type Challenge } from "~/entities/challenge/model/types";
 import { Tooltip, TooltipTrigger } from "~/components/ui/tooltip";
-import {
-  MenuTrigger,
-  Menu,
-  MenuItem,
-} from "~/components/ui/dropdown-menu";
+import { MenuTrigger, Menu, MenuItem } from "~/components/ui/dropdown-menu";
 
 type EditDropdownProps = {
   challenge: Challenge;

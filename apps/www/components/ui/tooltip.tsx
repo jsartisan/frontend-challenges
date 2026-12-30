@@ -1,17 +1,17 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
+import { tv } from "tailwind-variants";
 import {
   Tooltip as AriaTooltip,
   TooltipProps as AriaTooltipProps,
   composeRenderProps,
   OverlayArrow,
   TooltipTrigger,
-} from "react-aria-components"
-import { tv } from "tailwind-variants"
+} from "react-aria-components";
 
 export interface TooltipProps extends Omit<AriaTooltipProps, "children"> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 const tooltipStyles = tv({
@@ -24,7 +24,7 @@ const tooltipStyles = tv({
       true: "animate-out fade-out-0 zoom-out-95 placement-bottom:slide-out-to-top-2 placement-top:slide-out-to-bottom-2 placement-left:slide-out-to-right-2 placement-right:slide-out-to-left-2",
     },
   },
-})
+});
 
 function Tooltip({ children, ...props }: TooltipProps) {
   return (
@@ -32,7 +32,7 @@ function Tooltip({ children, ...props }: TooltipProps) {
       {...props}
       offset={10}
       className={composeRenderProps(props.className, (className, renderProps) =>
-        tooltipStyles({ ...renderProps, className })
+        tooltipStyles({ ...renderProps, className }),
       )}
     >
       <OverlayArrow>
@@ -47,7 +47,7 @@ function Tooltip({ children, ...props }: TooltipProps) {
       </OverlayArrow>
       {children}
     </AriaTooltip>
-  )
+  );
 }
 
-export { Tooltip, TooltipTrigger }
+export { Tooltip, TooltipTrigger };

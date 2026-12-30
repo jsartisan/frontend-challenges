@@ -117,7 +117,13 @@ export function AnswerList(props: AnswerListProps) {
                       </div>
                       {/* view on github button */}
                       <div className="ml-auto">
-                        <LinkButton variant="tertiary" className="flex gap-2" href={answer.url} target="_blank" rel="noreferrer">
+                        <LinkButton
+                          variant="tertiary"
+                          className="flex gap-2"
+                          href={answer.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
                           View on <Icon name="github" /> GitHub
                         </LinkButton>
                       </div>

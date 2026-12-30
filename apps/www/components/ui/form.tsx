@@ -4,8 +4,9 @@ import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { Controller, ControllerProps, FieldPath, FieldValues, FormProvider, useFormContext } from "react-hook-form";
 
-import { Label } from "./label";
 import { cn } from "~/utils/helpers";
+
+import { Label } from "./label";
 
 const Form = FormProvider;
 
