@@ -1,24 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { useSandpack } from "@codesandbox/sandpack-react";
 import { DialogTrigger } from "react-aria-components";
+import { useSandpack } from "@codesandbox/sandpack-react";
 
 import { Slider } from "~/components/ui/slider";
+import { Dialog } from "~/components/ui/dialog";
+import { Popover } from "~/components/ui/popover";
+import { Tooltip, TooltipTrigger } from "~/components/ui/tooltip";
 import { MonacoEditor } from "~/features/code-editor/ui/MonacoEditor";
 import { usePrettify } from "~/features/code-editor/hooks/usePrettify";
+import { MenuTrigger, Menu, MenuItem } from "~/components/ui/dropdown-menu";
 import { CodeFile, SupportedTemplates } from "~/entities/challenge/model/types";
 import { useSandpackLocal } from "~/features/code-editor/hooks/useSandpackLocal";
-import { Popover } from "~/components/ui/popover";
-import { Dialog } from "~/components/ui/dialog";
 import { getLocalStorageItem, setLocalStorageItem } from "~/shared/lib/localStorage";
 import { Button, Icon, IconButton, Label, ToggleGroup, ToggleGroupItem } from "~/components/ui";
-import { Tooltip, TooltipTrigger } from "~/components/ui/tooltip";
-import {
-  MenuTrigger,
-  Menu,
-  MenuItem,
-} from "~/components/ui/dropdown-menu";
 
 type FileProps = {
   files?: Record<string, CodeFile>;
@@ -149,7 +145,7 @@ export function File(props: FileProps) {
                       <div className="flex items-center gap-2">
                         <span>{editorFontSize}px</span>
                         <Slider
-                          onChange={(value) => setEditorFontSize(value as number)}
+                          onChange={(value) => setEditorFontSize(value)}
                           defaultValue={editorFontSize}
                           minValue={12}
                           maxValue={20}
@@ -169,9 +165,7 @@ export function File(props: FileProps) {
               <Menu placement="bottom end">
                 <MenuItem onAction={() => resetFile(activeFile)} className="flex-col items-start">
                   <div>Reset Current File</div>
-                  <div className="text-muted-foreground/60 text-xs">
-                    Reset the current file to the initial state
-                  </div>
+                  <div className="text-muted-foreground/60 text-xs">Reset the current file to the initial state</div>
                 </MenuItem>
                 <MenuItem
                   onAction={typeof resetFiles === "function" ? resetFiles : () => {}}

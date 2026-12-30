@@ -5,7 +5,7 @@ import type { ChallengeList, Difficulty } from "~/entities/challenge/model/types
 
 import { insertInfoReadme } from "~/scripts/utils/readme";
 import { SUPPORTED_LOCALES } from "~/shared/config/locale";
-import { DIFFICULTY_RANK } from "~/entities/challenge/model/constants";
+import { DIFFICULTY_RANK, CHALLENGES_ROOT } from "~/entities/challenge/model/constants";
 import { getFileNameByLocale } from "~/shared/lib/i18n/getFileNameByLocale";
 import { getAllChallengesTags, getChallengesByTag, getChallenges } from "~/entities/challenge/api";
 import {
@@ -96,7 +96,7 @@ async function updateQuestionsREADME(quizzes: ChallengeList) {
   for (const quiz of quizzes) {
     for (const locale of SUPPORTED_LOCALES) {
       await insertInfoReadme(
-        path.join("challenges", quiz.path, getFileNameByLocale("README", locale, "md")),
+        path.join(CHALLENGES_ROOT, quiz.path, getFileNameByLocale("README", locale, "md")),
         quiz,
         locale,
         quizzes,

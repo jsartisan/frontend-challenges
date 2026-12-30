@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Accessible Toasts <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23javascript-999" alt="#javascript"/> <img src="https://img.shields.io/badge/-%23accessibility-999" alt="#accessibility"/> <img src="https://img.shields.io/badge/-%23dom-999" alt="#dom"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/720-accessible-toasts" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 "Saved", "Copied to clipboard", "Upload failed": toast notifications pop up in a corner and fade away a few seconds later. For many people that's fine, but a screen reader user may never hear them, a keyboard user can't reach the close button before the toast is gone, and a slow reader loses the message halfway through. The [WAI-ARIA live region](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) roles and the WCAG rules on [timing](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) and [status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) describe how to do it properly.
 
 Write a function `createToaster(container, config)` that turns an empty element into an accessible toast area:
@@ -54,3 +56,6 @@ toaster.dismiss(2);                                // true
 // Pointer moves over the toasts 3s after toast 1 opened:
 // toast 1 stays while the pointer is there, then closes 1s after it leaves.
 ```
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,720,javascript&title=720%20-%20Accessible%20Toasts%20-%20javascript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A720+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

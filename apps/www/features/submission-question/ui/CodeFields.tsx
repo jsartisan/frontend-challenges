@@ -4,6 +4,7 @@ import { useSandpack } from "@codesandbox/sandpack-react";
 
 import { File } from "~/features/code-editor/ui/File";
 import { Preview } from "~/features/code-editor/ui/Preview";
+import { Select, SelectItem } from "~/components/ui/select";
 import { TEMPLATES } from "~/entities/challenge/model/templates";
 import { SupportedTemplates } from "~/entities/challenge/model/types";
 import { FileExplorer } from "~/features/code-editor/ui/FileExplorer";
@@ -20,7 +21,6 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "~/components/ui";
-import { Select, SelectItem } from "~/components/ui/select";
 
 type Step2FieldsProps = {
   form: UseFormReturn<z.infer<typeof formSchema>>;

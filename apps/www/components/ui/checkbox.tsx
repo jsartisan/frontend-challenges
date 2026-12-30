@@ -1,7 +1,8 @@
-"use client"
+"use client";
 
-import React, { ReactNode } from "react"
-import { Check, Minus } from "lucide-react"
+import { tv } from "tailwind-variants";
+import React, { ReactNode } from "react";
+import { Check, Minus } from "lucide-react";
 import {
   CheckboxProps,
   composeRenderProps,
@@ -9,36 +10,31 @@ import {
   CheckboxGroup as RACCheckboxGroup,
   CheckboxGroupProps as RACCheckboxGroupProps,
   ValidationResult,
-} from "react-aria-components"
-import { tv } from "tailwind-variants"
+} from "react-aria-components";
 
-import { cn, focusRing } from "~/utils/helpers"
-import { FieldDescription, FieldError, FieldLabel } from "./field"
+import { cn, focusRing } from "~/utils/helpers";
 
-export interface CheckboxGroupProps
-  extends Omit<RACCheckboxGroupProps, "children"> {
-  label?: string
-  children?: ReactNode
-  description?: string
-  errorMessage?: string | ((validation: ValidationResult) => string)
+import { FieldDescription, FieldError, FieldLabel } from "./field";
+
+export interface CheckboxGroupProps extends Omit<RACCheckboxGroupProps, "children"> {
+  label?: string;
+  children?: ReactNode;
+  description?: string;
+  errorMessage?: string | ((validation: ValidationResult) => string);
 }
 
 export function CheckboxGroup(props: CheckboxGroupProps) {
   return (
     <RACCheckboxGroup
       {...props}
-      className={composeRenderProps(props.className, (className) =>
-        cn("flex flex-col gap-3", className)
-      )}
+      className={composeRenderProps(props.className, (className) => cn("flex flex-col gap-3", className))}
     >
       <FieldLabel>{props.label}</FieldLabel>
       {props.children}
-      {props.description && (
-        <FieldDescription>{props.description}</FieldDescription>
-      )}
+      {props.description && <FieldDescription>{props.description}</FieldDescription>}
       <FieldError>{props.errorMessage}</FieldError>
     </RACCheckboxGroup>
-  )
+  );
 }
 
 const checkboxStyles = tv({
@@ -49,7 +45,7 @@ const checkboxStyles = tv({
       true: "cursor-not-allowed opacity-50",
     },
   },
-})
+});
 
 const boxStyles = tv({
   extend: focusRing,
@@ -66,9 +62,9 @@ const boxStyles = tv({
       true: "cursor-not-allowed opacity-50",
     },
   },
-})
+});
 
-const iconStyles = "size-3.5 text-current transition-none"
+const iconStyles = "size-3.5 text-current transition-none";
 
 export function Checkbox(props: CheckboxProps) {
   return (
@@ -76,10 +72,10 @@ export function Checkbox(props: CheckboxProps) {
       {...props}
       data-slot="checkbox"
       className={composeRenderProps(props.className, (className, renderProps) =>
-        checkboxStyles({ ...renderProps, className })
+        checkboxStyles({ ...renderProps, className }),
       )}
     >
-      {({ isSelected, isIndeterminate, ...renderProps }) => (
+      {({ isIndeterminate, isSelected, ...renderProps }) => (
         <>
           <div
             data-slot="checkbox-indicator"
@@ -98,5 +94,5 @@ export function Checkbox(props: CheckboxProps) {
         </>
       )}
     </RACCheckbox>
-  )
+  );
 }

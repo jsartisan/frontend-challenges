@@ -8,23 +8,16 @@ jobs:
   start:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
-      # ➊  Set up pnpm and enable its built-in cache logic
-      - uses: pnpm/action-setup@v2
+      # Uses the pnpm version from package.json's "packageManager".
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v6
         with:
-          version: 9.6.0
-          cache: 'true'
-          run_install: false
+          node-version: 26
+          cache: pnpm
 
-      # ➋  Set up Node.js and enable dependency cache for pnpm
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 18
-          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
 
-      # ➌  Install dependencies without refetching tarballs
-      - run: pnpm install --frozen-lockfile --prefer-offline
-
-      # ➍  Run the action script
-      - run: cd apps/www/scripts/actions && pnpm exec esno ./loader.ts ${{github.token}} labeling
+      - run: cd apps/www/scripts/actions && pnpm exec esno ./loader.ts ${{ github.token }} labeling

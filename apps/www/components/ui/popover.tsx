@@ -1,6 +1,7 @@
-"use client"
+"use client";
 
-import React from "react"
+import React from "react";
+import { tv } from "tailwind-variants";
 import {
   Popover as AriaPopover,
   PopoverProps as AriaPopoverProps,
@@ -8,12 +9,11 @@ import {
   OverlayArrow,
   PopoverContext,
   useSlottedContext,
-} from "react-aria-components"
-import { tv } from "tailwind-variants"
+} from "react-aria-components";
 
 export interface PopoverProps extends Omit<AriaPopoverProps, "children"> {
-  showArrow?: boolean
-  children: React.ReactNode
+  showArrow?: boolean;
+  children: React.ReactNode;
 }
 
 const styles = tv({
@@ -26,25 +26,18 @@ const styles = tv({
       true: "animate-out fade-out placement-bottom:slide-out-to-top-1 placement-top:slide-out-to-bottom-1 placement-left:slide-out-to-right-1 placement-right:slide-out-to-left-1 ease-in duration-150",
     },
   },
-})
+});
 
-export function Popover({
-  children,
-  showArrow,
-  className,
-  ...props
-}: PopoverProps) {
-  const popoverContext = useSlottedContext(PopoverContext)!
-  const isSubmenu = popoverContext?.trigger === "SubmenuTrigger"
-  let offset = showArrow ? 12 : 8
-  offset = isSubmenu ? offset - 6 : offset
+export function Popover({ children, className, showArrow, ...props }: PopoverProps) {
+  const popoverContext = useSlottedContext(PopoverContext)!;
+  const isSubmenu = popoverContext?.trigger === "SubmenuTrigger";
+  let offset = showArrow ? 12 : 8;
+  offset = isSubmenu ? offset - 6 : offset;
   return (
     <AriaPopover
       offset={offset}
       {...props}
-      className={composeRenderProps(className, (className, renderProps) =>
-        styles({ ...renderProps, className })
-      )}
+      className={composeRenderProps(className, (className, renderProps) => styles({ ...renderProps, className }))}
     >
       {showArrow && (
         <OverlayArrow className="group">
@@ -60,5 +53,5 @@ export function Popover({
       )}
       {children}
     </AriaPopover>
-  )
+  );
 }

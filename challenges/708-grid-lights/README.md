@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Grid Lights <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23react-999" alt="#react"/> <img src="https://img.shields.io/badge/-%23ui--coding-999" alt="#ui-coding"/> <img src="https://img.shields.io/badge/-%23timers-999" alt="#timers"/> <img src="https://img.shields.io/badge/-%23state-999" alt="#state"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/708-grid-lights" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Build a `GridLights` component: a small board of lights that the user switches on one by one. Once every light is on, the board switches them off again by itself, one at a time, in the **reverse** of the order they were switched on.
 
 ```jsx
@@ -37,3 +39,6 @@ Behavior:
 ### Example
 
 With the default board and `delay={300}`, the user clicks the lights in this order: bottom-right, top-left, then the other six. At the eighth click every button becomes disabled. 300 ms later the light from the eighth click turns off, 300 ms after that the seventh, and so on. Bottom-right, the first one clicked, is the last to turn off, 2400 ms after the eighth click, and then the board can be played again.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,708,react&title=708%20-%20Grid%20Lights%20-%20react&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A708+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

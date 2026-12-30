@@ -1,6 +1,7 @@
-"use client"
+"use client";
 
-import React, { ReactNode } from "react"
+import { tv } from "tailwind-variants";
+import React, { ReactNode } from "react";
 import {
   composeRenderProps,
   Radio as RACRadio,
@@ -8,40 +9,30 @@ import {
   RadioGroupProps as RACRadioGroupProps,
   RadioProps,
   ValidationResult,
-} from "react-aria-components"
-import { tv } from "tailwind-variants"
+} from "react-aria-components";
 
-import { cn } from "~/utils/helpers"
-import {
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  fieldVariants,
-} from "./field"
+import { cn } from "~/utils/helpers";
+
+import { FieldDescription, FieldError, FieldLabel, fieldVariants } from "./field";
 
 export interface RadioGroupProps extends Omit<RACRadioGroupProps, "children"> {
-  label?: string
-  children?: ReactNode
-  description?: string
-  errorMessage?: string | ((validation: ValidationResult) => string)
+  label?: string;
+  children?: ReactNode;
+  description?: string;
+  errorMessage?: string | ((validation: ValidationResult) => string);
 }
 
 export function RadioGroup(props: RadioGroupProps) {
-  const { orientation = "vertical", ...rest } = props
+  const { orientation = "vertical", ...rest } = props;
 
   return (
-    <RACRadioGroup
-      {...rest}
-      className={cn(fieldVariants({ orientation }), props.className)}
-    >
+    <RACRadioGroup {...rest} className={cn(fieldVariants({ orientation }), props.className)}>
       <FieldLabel>{props.label}</FieldLabel>
       <div className="grid gap-3">{props.children}</div>
-      {props.description && (
-        <FieldDescription>{props.description}</FieldDescription>
-      )}
+      {props.description && <FieldDescription>{props.description}</FieldDescription>}
       <FieldError>{props.errorMessage}</FieldError>
     </RACRadioGroup>
-  )
+  );
 }
 
 const radioVariants = tv({
@@ -57,7 +48,7 @@ const radioVariants = tv({
       true: "cursor-not-allowed opacity-50",
     },
   },
-})
+});
 
 const radioIndicatorVariants = tv({
   base: "bg-primary size-2 rounded-full",
@@ -67,17 +58,14 @@ const radioIndicatorVariants = tv({
       false: "scale-0",
     },
   },
-})
+});
 
 export function Radio(props: RadioProps) {
   return (
     <RACRadio
       {...props}
       className={composeRenderProps(props.className, (className) =>
-        cn(
-          "group relative flex items-center gap-2 text-sm transition",
-          className
-        )
+        cn("group relative flex items-center gap-2 text-sm transition", className),
       )}
     >
       {(renderProps) => (
@@ -89,8 +77,8 @@ export function Radio(props: RadioProps) {
         </>
       )}
     </RACRadio>
-  )
+  );
 }
 
 // Backward compatibility alias
-export const RadioGroupItem = Radio
+export const RadioGroupItem = Radio;

@@ -23,10 +23,7 @@ function RoadmapListItem(props: RoadmapListItemProps) {
       <div className="flex grow flex-col gap-2">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
-            <Link
-              className="text-primary text-base font-medium hover:underline"
-              href={`/roadmaps/${roadmap.path}`}
-            >
+            <Link className="text-primary text-base font-medium hover:underline" href={`/roadmaps/${roadmap.path}`}>
               {roadmap.info.en?.title}
             </Link>
           </div>

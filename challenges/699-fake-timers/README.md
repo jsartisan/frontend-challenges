@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Fake Timers <img src="https://img.shields.io/badge/-hard-de3d37" alt="hard"/> <img src="https://img.shields.io/badge/-%23typescript-999" alt="#typescript"/> <img src="https://img.shields.io/badge/-%23browser--api-999" alt="#browser-api"/> <img src="https://img.shields.io/badge/-%23timers-999" alt="#timers"/> <img src="https://img.shields.io/badge/-%23testing-999" alt="#testing"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/699-fake-timers" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Tests that wait on real timers are slow and flaky. Test runners get around this with **fake timers**: they swap `setTimeout`, `setInterval` and `Date.now` for versions that only move when the test says so. Build your own: a `FakeClock` class.
 
 ```ts
@@ -36,3 +38,6 @@ clock.uninstall(); // the real timers are back
 - `clearTimeout` and `clearInterval` both cancel any timer by id, also from inside another callback.
 
 **Follow-up:** Jest and Sinon also fake `queueMicrotask`, `requestAnimationFrame` and `performance.now`. Which of these would be hard to fake with the same approach, and why?
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,699,typescript&title=699%20-%20Fake%20Timers%20-%20typescript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A699+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

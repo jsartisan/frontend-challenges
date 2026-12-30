@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Undoable Counter <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23react-999" alt="#react"/> <img src="https://img.shields.io/badge/-%23ui--coding-999" alt="#ui-coding"/> <img src="https://img.shields.io/badge/-%23state--management-999" alt="#state-management"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/740-undoable-counter" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Build an `UndoableCounter` component: a number you can nudge up or down in steps, with a log of every change and buttons to undo and redo them. It is a small version of the undo stack that editors and design tools keep.
 
 ```jsx
@@ -37,3 +39,6 @@ With `limit={3}`:
 3. Click **Undo** twice. The `-1` and `+100` rows leave the table, the count is `11`, and only `+1 10 11` remains.
 4. Click **Undo** once more. The count is `10` and **Undo** is now disabled, because the change from `0` to `10` fell out of the history.
 5. Click **Redo**. The count is `11` again. Then click `-10`: the count is `1` and **Redo** is disabled, because the redo of `+100` and `-1` was thrown away.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,740,react&title=740%20-%20Undoable%20Counter%20-%20react&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A740+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

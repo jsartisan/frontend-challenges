@@ -28,12 +28,7 @@ export const CommentListItem = (props: CommentListItemProps) => {
   const hasCommentsReactions = Object.entries(comment.reactions).some(([, count]) => count > 0);
 
   return (
-    <div
-      className={cn(
-        "bg-muted border-border hover:bg-muted relative flex gap-3 rounded border p-3",
-        className,
-      )}
-    >
+    <div className={cn("bg-muted border-border hover:bg-muted relative flex gap-3 rounded border p-3", className)}>
       {/* Avatar */}
       <Avatar>
         <AvatarImage src={comment.user.avatar_url} alt={comment.user.login} />

@@ -9,7 +9,7 @@ export function Community() {
       <div className="max-w-[600px]! container flex flex-col gap-4">
         <p className="box-trim flex items-center justify-center text-4xl font-bold sm:text-5xl">Community</p>{" "}
         <p className="text-muted-foreground text-center text-sm leading-relaxed sm:text-lg">
-          frontend-challenges.com is an{" "}
+          Frontend Challenges is an{" "}
           <a
             href={REPO}
             target="_blank"

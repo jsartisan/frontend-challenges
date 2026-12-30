@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { X } from "lucide-react"
+import * as React from "react";
+import { X } from "lucide-react";
 import {
   DialogTrigger,
   Heading,
@@ -11,19 +11,19 @@ import {
   Button,
   type HeadingProps,
   type ModalOverlayProps,
-} from "react-aria-components"
+} from "react-aria-components";
 
-import { cn } from "~/utils/helpers"
+import { cn } from "~/utils/helpers";
 
 interface SheetContextValue {
-  side?: "top" | "right" | "bottom" | "left"
+  side?: "top" | "right" | "bottom" | "left";
 }
 
-const SheetContext = React.createContext<SheetContextValue>({})
+const SheetContext = React.createContext<SheetContextValue>({});
 
 interface SheetProps {
-  children: React.ReactNode
-  side?: "top" | "right" | "bottom" | "left"
+  children: React.ReactNode;
+  side?: "top" | "right" | "bottom" | "left";
 }
 
 function Sheet({ children, side = "right" }: SheetProps) {
@@ -31,23 +31,23 @@ function Sheet({ children, side = "right" }: SheetProps) {
     <SheetContext.Provider value={{ side }}>
       <DialogTrigger>{children}</DialogTrigger>
     </SheetContext.Provider>
-  )
+  );
 }
 
-const SheetTrigger = Button
+const SheetTrigger = Button;
 
 function SheetContent({
-  className,
   children,
-  side,
+  className,
   isDismissable = true,
+  side,
   ...props
 }: Omit<ModalOverlayProps, "children"> & {
-  children: React.ReactNode
-  side?: "top" | "right" | "bottom" | "left"
+  children: React.ReactNode;
+  side?: "top" | "right" | "bottom" | "left";
 }) {
-  const context = React.useContext(SheetContext)
-  const finalSide = side || context.side || "right"
+  const context = React.useContext(SheetContext);
+  const finalSide = side || context.side || "right";
 
   return (
     <ModalOverlay
@@ -55,7 +55,7 @@ function SheetContent({
       data-slot="sheet-portal"
       className={cn(
         "data-[entering]:animate-in data-[exiting]:animate-out data-[exiting]:fade-out-0 data-[entering]:fade-in-0 fixed inset-0 z-50 bg-black/50",
-        "data-[entering]:duration-500 data-[exiting]:duration-300"
+        "data-[entering]:duration-500 data-[exiting]:duration-300",
       )}
       {...props}
     >
@@ -63,16 +63,16 @@ function SheetContent({
         data-slot="sheet-content"
         className={({ isEntering, isExiting }) =>
           cn(
-            "bg-background fixed z-50 flex flex-col shadow-lg transition ease-in-out outline-none",
+            "bg-background fixed z-50 flex flex-col shadow-lg outline-none transition ease-in-out",
             isEntering && "animate-in duration-500",
             isExiting && "animate-out duration-300",
             finalSide === "right" && [
-              "inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-(--breakpoint-lg)",
+              "sm:max-w-(--breakpoint-lg) inset-y-0 right-0 h-full w-3/4 border-l",
               isEntering && "slide-in-from-right",
               isExiting && "slide-out-to-right",
             ],
             finalSide === "left" && [
-              "inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-(--breakpoint-lg)",
+              "sm:max-w-(--breakpoint-lg) inset-y-0 left-0 h-full w-3/4 border-r",
               isEntering && "slide-in-from-left",
               isExiting && "slide-out-to-left",
             ],
@@ -86,43 +86,28 @@ function SheetContent({
               isEntering && "slide-in-from-bottom",
               isExiting && "slide-out-to-bottom",
             ],
-            className
+            className,
           )
         }
       >
         <RACDialog className="relative flex h-full max-h-full flex-col gap-4 overflow-auto p-6 outline-none">
           {children}
-          <Button
-            slot="close"
-            className="absolute right-4 top-4 rounded-sm opacity-70 hover:opacity-100 outline-none"
-          >
+          <Button slot="close" className="absolute right-4 top-4 rounded-sm opacity-70 outline-none hover:opacity-100">
             <X className="size-4" />
             <span className="sr-only">Close</span>
           </Button>
         </RACDialog>
       </Modal>
     </ModalOverlay>
-  )
+  );
 }
 
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sheet-header"
-      className={cn("flex flex-col gap-1.5", className)}
-      {...props}
-    />
-  )
+  return <div data-slot="sheet-header" className={cn("flex flex-col gap-1.5", className)} {...props} />;
 }
 
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sheet-footer"
-      className={cn("mt-auto flex flex-col gap-2", className)}
-      {...props}
-    />
-  )
+  return <div data-slot="sheet-footer" className={cn("mt-auto flex flex-col gap-2", className)} {...props} />;
 }
 
 function SheetTitle({ className, ...props }: HeadingProps) {
@@ -133,25 +118,11 @@ function SheetTitle({ className, ...props }: HeadingProps) {
       className={cn("text-foreground font-semibold", className)}
       {...props}
     />
-  )
+  );
 }
 
 function SheetDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return (
-    <p
-      data-slot="sheet-description"
-      className={cn("text-muted-foreground text-sm", className)}
-      {...props}
-    />
-  )
+  return <p data-slot="sheet-description" className={cn("text-muted-foreground text-sm", className)} {...props} />;
 }
 
-export {
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetHeader,
-  SheetFooter,
-  SheetTitle,
-  SheetDescription,
-}
+export { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription };

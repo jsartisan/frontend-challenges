@@ -46,9 +46,7 @@ export function TopLeaderboardUserList() {
               </div>
               <div className="text-muted-foreground/60 text-sm">Solved {aggregatedUser.count} answers</div>
             </div>
-            <div className="text-muted-foreground/60 ms-auto text-2xl font-bold opacity-50">
-              #{aggregatedUser.rank}
-            </div>
+            <div className="text-muted-foreground/60 ms-auto text-2xl font-bold opacity-50">#{aggregatedUser.rank}</div>
           </div>
         </Card>
       ))}

@@ -3,8 +3,8 @@ import { useState, useEffect } from "react";
 import { Category } from "~/entities/category/model/types";
 import { sortChallengesByDate } from "~/entities/challenge/lib/sortChallengesByDate";
 import { Challenge, ChallengeList, Difficulty } from "~/entities/challenge/model/types";
-import { sortChallengesByDifficulty } from "~/entities/challenge/lib/sortChallengesByDifficulty";
 import { getSessionStorageItem, setSessionStorageItem } from "~/shared/lib/sessionStorage";
+import { sortChallengesByDifficulty } from "~/entities/challenge/lib/sortChallengesByDifficulty";
 
 export interface ChallengeFilterState {
   search: string;

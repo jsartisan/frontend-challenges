@@ -1,12 +1,7 @@
 const STORAGE_KEY = "fc-completions";
 
-export async function createCompletion({
-  challenge_id,
-}: {
-  challenge_id: number;
-  user_id?: string;
-}) {
-  if (typeof window === "undefined") return { success: false };
+export function createCompletion({ challenge_id }: { challenge_id: number }) {
+  if (typeof window === "undefined") return Promise.resolve({ success: false });
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const ids: number[] = raw ? JSON.parse(raw) : [];
@@ -14,6 +9,8 @@ export async function createCompletion({
       ids.push(challenge_id);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
     }
-  } catch {}
-  return { success: true };
+  } catch {
+    // localStorage is unavailable (e.g. blocked by the browser); keep going without saving.
+  }
+  return Promise.resolve({ success: true });
 }

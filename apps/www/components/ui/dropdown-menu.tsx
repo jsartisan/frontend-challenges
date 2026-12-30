@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import React from "react"
-import { Check, ChevronRight } from "lucide-react"
+import React from "react";
+import { Check, ChevronRight } from "lucide-react";
 import {
   Menu as AriaMenu,
   MenuItem as AriaMenuItem,
@@ -15,73 +15,57 @@ import {
   MenuItemProps,
   Separator,
   SeparatorProps,
-} from "react-aria-components"
+} from "react-aria-components";
 
-import { cn } from "~/utils/helpers"
-import { dropdownItemStyles } from "./list-box"
-import { Popover, PopoverProps } from "./popover"
+import { cn } from "~/utils/helpers";
+
+import { dropdownItemStyles } from "./list-box";
+import { Popover, PopoverProps } from "./popover";
 
 interface MenuProps<T> extends AriaMenuProps<T> {
-  placement?: PopoverProps["placement"]
+  placement?: PopoverProps["placement"];
 }
 
-export function MenuTrigger(
-  props: React.ComponentProps<typeof AriaMenuTrigger>
-) {
-  return <AriaMenuTrigger {...props} data-slot="menu-trigger" />
+export function MenuTrigger(props: React.ComponentProps<typeof AriaMenuTrigger>) {
+  return <AriaMenuTrigger {...props} data-slot="menu-trigger" />;
 }
 
 export function Menu<T extends object>(props: MenuProps<T>) {
   return (
-    <Popover
-      placement={props.placement}
-      className={cn("w-56", props.className)}
-    >
-      <AriaMenu
-        {...props}
-        className="max-h-[inherit] overflow-auto rounded-[inherit] p-1 outline-0"
-      />
+    <Popover placement={props.placement} className={cn("w-56", props.className)}>
+      <AriaMenu {...props} className="max-h-[inherit] overflow-auto rounded-[inherit] p-1 outline-0" />
     </Popover>
-  )
+  );
 }
 
 export function MenuItem(props: MenuItemProps) {
-  const textValue =
-    props.textValue ||
-    (typeof props.children === "string" ? props.children : undefined)
+  const textValue = props.textValue || (typeof props.children === "string" ? props.children : undefined);
   return (
     <AriaMenuItem
       textValue={textValue}
       {...props}
       className={composeRenderProps(props.className, (className, renderProps) =>
-        dropdownItemStyles({ ...renderProps, className })
+        dropdownItemStyles({ ...renderProps, className }),
       )}
     >
-      {composeRenderProps(
-        props.children,
-        (children, { selectionMode, isSelected, hasSubmenu }) => (
-          <>
-            {children}
-            {selectionMode !== "none" && isSelected && (
-              <Check aria-hidden className="size-4 absolute right-2" />
-            )}
-            {hasSubmenu && (
-              <ChevronRight aria-hidden className="size-4 absolute right-2" />
-            )}
-          </>
-        )
-      )}
+      {composeRenderProps(props.children, (children, { hasSubmenu, isSelected, selectionMode }) => (
+        <>
+          {children}
+          {selectionMode !== "none" && isSelected && <Check aria-hidden className="absolute right-2 size-4" />}
+          {hasSubmenu && <ChevronRight aria-hidden className="absolute right-2 size-4" />}
+        </>
+      ))}
     </AriaMenuItem>
-  )
+  );
 }
 
 export function MenuSeparator(props: SeparatorProps) {
-  return <Separator {...props} className="bg-border -mx-1 my-1 h-px" />
+  return <Separator {...props} className="bg-border -mx-1 my-1 h-px" />;
 }
 
 export interface MenuSectionProps<T> extends AriaMenuSectionProps<T> {
-  title?: string
-  items?: Iterable<T>
+  title?: string;
+  items?: Iterable<T>;
 }
 
 export function MenuSection<T extends object>(props: MenuSectionProps<T>) {
@@ -94,5 +78,5 @@ export function MenuSection<T extends object>(props: MenuSectionProps<T>) {
       )}
       <Collection items={props.items}>{props.children}</Collection>
     </AriaMenuSection>
-  )
+  );
 }

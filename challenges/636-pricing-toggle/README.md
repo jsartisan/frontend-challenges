@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Pricing Toggle <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23css-999" alt="#css"/> <img src="https://img.shields.io/badge/-%23layout-999" alt="#layout"/> <img src="https://img.shields.io/badge/-%23accessibility-999" alt="#accessibility"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/636-pricing-toggle" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Pricing pages often let visitors flip every plan between a monthly and a yearly price with a single switch. It is a small component, but it touches a lot of CSS: restyling a native form control, reacting to its state without JavaScript, and a card layout that has to hold up on a phone and on a wide screen.
 
 You are given the markup for a pricing section with three plans and a billing switch. Write only CSS in `styles.css` (no JavaScript, and no changes to the HTML) so that the page meets these requirements.
@@ -41,3 +43,6 @@ Wide screen, yearly selected
 ```
 
 Credit: the idea comes from the Frontend Mentor challenge [Pricing component with toggle](https://www.frontendmentor.io/challenges/pricing-component-with-toggle-8vPwRMIC). This version uses its own markup and requirements.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,636,vanilla&title=636%20-%20Pricing%20Toggle%20-%20vanilla&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A636+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

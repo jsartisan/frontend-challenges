@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Poll Until Ready <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23javascript-999" alt="#javascript"/> <img src="https://img.shields.io/badge/-%23promises-999" alt="#promises"/> <img src="https://img.shields.io/badge/-%23async-999" alt="#async"/> <img src="https://img.shields.io/badge/-%23timers-999" alt="#timers"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/714-poll-until-ready" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Lots of backend work doesn't finish inside one request. You upload a video, get back a job id, and then keep asking `GET /jobs/:id` until the status says `"done"`. A plain `setInterval` is the wrong tool for this: a slow response overlaps the next request, nothing stops the loop when it should give up, and nothing stops it when the user navigates away. Write a `poll` helper that does it properly.
 
 ```ts
@@ -47,3 +49,6 @@ poll(checkJob, {
 - Each `poll` call is independent.
 
 **Follow-up:** How would you pass the `signal` down to `task` so that an attempt still in flight gets cancelled too, and not just ignored?
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,714,typescript&title=714%20-%20Poll%20Until%20Ready%20-%20typescript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A714+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

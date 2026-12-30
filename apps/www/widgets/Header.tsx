@@ -2,8 +2,8 @@ import dynamic from "next/dynamic";
 import { ChatBubbleIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
 
 import { Logo } from "~/shared/ui/Logo";
-import { FEEDBACK_URL, REPO } from "~/shared/config/paths";
 import { Skeleton } from "~/components/ui/skeleton";
+import { FEEDBACK_URL, REPO } from "~/shared/config/paths";
 import { Button, Icon, Link, LinkButton, Separator } from "~/components/ui";
 import { MenuTrigger, Menu, MenuItem } from "~/components/ui/dropdown-menu";
 

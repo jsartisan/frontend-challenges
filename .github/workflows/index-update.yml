@@ -12,31 +12,20 @@ jobs:
       NEXT_BASE_URL: ${{ secrets.NEXT_BASE_URL }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
-      # ➊  Set up pnpm and enable cache
-      - uses: pnpm/action-setup@v2
+      # Uses the pnpm version from package.json's "packageManager".
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v6
         with:
-          version: 9.6.0
-          cache: 'true'
-          run_install: false
+          node-version: 26
+          cache: pnpm
 
-      # ➋  Set up Node.js with pnpm cache
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 18
-          cache: 'pnpm'
-          cache-dependency-path: |
-            pnpm-lock.yaml
-            **/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
 
-      # ➌  Install dependencies (offline-friendly)
-      - run: pnpm install --frozen-lockfile --prefer-offline
-
-      # ➍  Run the README generation script
       - run: pnpm run readme
 
-      # ➎  Commit any changes
       - uses: EndBug/add-and-commit@v9
         with:
           message: "chore: update index"

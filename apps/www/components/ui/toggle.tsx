@@ -1,20 +1,20 @@
-"use client"
+"use client";
 
-import React from "react"
+import React from "react";
+import { tv } from "tailwind-variants";
 import {
   ToggleButton as AriaToggleButton,
   ToggleButtonProps as AriaToggleButtonProps,
   composeRenderProps,
-} from "react-aria-components"
-import { tv } from "tailwind-variants"
+} from "react-aria-components";
 
-import { focusRing } from "~/utils/helpers"
+import { focusRing } from "~/utils/helpers";
 
 export interface ToggleButtonProps extends AriaToggleButtonProps {
   /** @default 'default' */
-  variant?: "default" | "ghost" | "outline"
+  variant?: "default" | "ghost" | "outline";
   /** @default 'default' */
-  size?: "default" | "sm" | "lg" | "icon"
+  size?: "default" | "sm" | "lg" | "icon";
 }
 
 export const toggleVariants = tv({
@@ -22,10 +22,8 @@ export const toggleVariants = tv({
   base: "inline-flex items-center justify-center gap-2 rounded-[calc(var(--radius)-2px)] text-sm font-medium whitespace-nowrap transition-colors cursor-default outline-none border border-transparent [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-foreground",
   variants: {
     variant: {
-      default:
-        "bg-transparent selected:bg-accent selected:text-foreground selected:shadow-bg-pressed",
-      ghost:
-        "bg-transparent selected:bg-accent selected:text-foreground selected:shadow-bg-pressed",
+      default: "bg-transparent selected:bg-accent selected:text-foreground selected:shadow-bg-pressed",
+      ghost: "bg-transparent selected:bg-accent selected:text-foreground selected:shadow-bg-pressed",
       outline:
         "border-input bg-transparent shadow-xs selected:bg-accent selected:text-foreground selected:shadow-bg-pressed",
     },
@@ -43,7 +41,7 @@ export const toggleVariants = tv({
     variant: "default",
     size: "default",
   },
-})
+});
 
 export function Toggle(props: ToggleButtonProps) {
   return (
@@ -55,8 +53,8 @@ export function Toggle(props: ToggleButtonProps) {
           variant: props.variant,
           size: props.size,
           className,
-        })
+        }),
       )}
     />
-  )
+  );
 }

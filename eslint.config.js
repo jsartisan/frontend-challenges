@@ -10,12 +10,16 @@ import sortDestructureKeys from 'eslint-plugin-sort-destructure-keys';
 export default tseslint.config(
   {
     ignores: [
-      'eslint.config.mjs', 
-      'eslint.config.js', 
-      'apps/www/scripts/**',
+      '**/eslint.config.mjs',
+      '**/eslint.config.js',
       '**/scripts/**',
+      '**/.next/**',
+      '**/out/**',
+      '**/next-env.d.ts',
+      '.claude/**',
+      '.agents/**',
       'apps/www/next.config.js',
-      'apps/www/postcss.config.js'
+      'apps/www/postcss.config.js',
     ],
   },
   eslint.configs.recommended,

@@ -1,3 +1,4 @@
+import { Select, SelectItem } from "~/components/ui/select";
 import { DIFFICULTY_RANK } from "~/entities/challenge/model/constants";
 import {
   FormControl,
@@ -10,7 +11,6 @@ import {
   Input,
   Textarea,
 } from "~/components/ui";
-import { Select, SelectItem } from "~/components/ui/select";
 
 type DescriptionFieldsProps = {
   form: any;

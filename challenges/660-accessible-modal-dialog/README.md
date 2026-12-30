@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Accessible Modal Dialog <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23javascript-999" alt="#javascript"/> <img src="https://img.shields.io/badge/-%23accessibility-999" alt="#accessibility"/> <img src="https://img.shields.io/badge/-%23dom-999" alt="#dom"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/660-accessible-modal-dialog" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 "Are you sure?" prompts, sign-in forms and image previews often open in a modal dialog that sits on top of the page. Showing a `div` with a dark overlay is the easy part. Screen reader users also need to hear that a dialog opened and what it is called. Keyboard users need focus to move into it, stay inside it while it is open, and go back where it came from when it closes. The [WAI-ARIA dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) describes the full behaviour.
 
 Write a function `createDialog(dialog, options)` that turns markup like this into an accessible modal dialog:
@@ -67,3 +69,6 @@ trigger.addEventListener("click", () => dialog.open());
 // Press Tab: focus wraps back to "×".
 // Press Escape: logs "closed by escape" and focus is back on "Rename file".
 ```
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,660,javascript&title=660%20-%20Accessible%20Modal%20Dialog%20-%20javascript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A660+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

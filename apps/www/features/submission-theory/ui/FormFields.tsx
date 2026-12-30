@@ -3,6 +3,7 @@ import Markdown from "react-markdown";
 import { UseFormReturn } from "react-hook-form";
 
 import { components } from "~/shared/ui/mdx/components";
+import { Select, SelectItem } from "~/components/ui/select";
 import { DIFFICULTY_RANK } from "~/entities/challenge/model/constants";
 import { formSchema } from "~/features/submission-theory/model/formSchema";
 import {
@@ -17,7 +18,6 @@ import {
   Input,
   Textarea,
 } from "~/components/ui";
-import { Select, SelectItem } from "~/components/ui/select";
 
 type AnswerFieldsProps = {
   form: UseFormReturn<z.infer<typeof formSchema>>;

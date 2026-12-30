@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Set <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23javascript-999" alt="#javascript"/> <img src="https://img.shields.io/badge/-%23objects-999" alt="#objects"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/621-set" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Reading a deeply nested value safely is only half the job. Form libraries, state reducers and config loaders also need to **write** into a nested path like `"user.address.city"` without first checking that `user` and `address` exist.
 
 Write a function `set(object, path, value)` that assigns `value` at `path` inside `object`, creating any missing containers on the way. It mutates `object` and returns that same object.
@@ -27,4 +29,7 @@ set(form, ["meta", "last.saved"], 1700000000);
 - An empty path (`""` or `[]`) changes nothing.
 - For safety, if any key in the path is `__proto__`, `constructor` or `prototype`, change nothing. Your `set` must never be a way to pollute `Object.prototype`.
 
-This is the counterpart to the [Get](https://frontend-challenges.com/challenges/446-get) challenge.
+This is the counterpart to the [Get](https://frontend-challenges.pawan.dev/challenges/446-get) challenge.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,621,typescript&title=621%20-%20Set%20-%20typescript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A621+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

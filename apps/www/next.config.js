@@ -5,4 +5,8 @@ module.exports = {
   images: {
     unoptimized: true,
   },
+  // Lint runs on its own (pnpm lint); Next's built-in runner does not support the flat config.
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
 };

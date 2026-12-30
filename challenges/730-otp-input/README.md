@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>OTP Input <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23react-999" alt="#react"/> <img src="https://img.shields.io/badge/-%23ui--coding-999" alt="#ui-coding"/> <img src="https://img.shields.io/badge/-%23accessibility-999" alt="#accessibility"/> <img src="https://img.shields.io/badge/-%23forms-999" alt="#forms"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/730-otp-input" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Build an `OtpInput` component: the row of single-digit boxes you see when a site texts you a one-time code. The user should be able to type the code, fix a mistake, or paste the whole code at once, and the component tells its parent when every box is filled.
 
 ```jsx
@@ -50,3 +52,6 @@ With `length={4}`:
 2. They press **Backspace** twice. The fourth box is empty, so the first press clears the third box and moves focus there. The second press finds the third box empty and clears the second. The boxes read `1 _ _ _` with focus on the second box.
 3. They paste `"9-8-7"`. The digits `987` fill boxes 2 to 4, giving `1 9 8 7`. Focus stays on the last box and `onComplete("1987")` is called.
 4. They click the second box and type `5`. The boxes read `1 5 8 7`, but `onComplete` is not called again because the code never had an empty box.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,730,react&title=730%20-%20OTP%20Input%20-%20react&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A730+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

@@ -8,14 +8,10 @@ import { Input } from "~/components/ui/input";
 import { Button } from "~/components/ui/button";
 import { IconButton } from "~/components/ui/icon-button";
 import { MultiSelect } from "~/components/ui/multi-select";
-import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
 import { CATEGORIES } from "~/entities/category/model/constants";
 import { DIFFICULTY_RANK } from "~/entities/challenge/model/constants";
-import {
-  MenuTrigger,
-  Menu,
-  MenuItem,
-} from "~/components/ui/dropdown-menu";
+import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
+import { MenuTrigger, Menu, MenuItem } from "~/components/ui/dropdown-menu";
 import { useSessionSyncedQueryState } from "~/features/challenge-filter/hooks/useSessionSyncedQueryState";
 
 const difficultyOptions = DIFFICULTY_RANK.map((difficulty) => ({ label: difficulty, value: difficulty }));

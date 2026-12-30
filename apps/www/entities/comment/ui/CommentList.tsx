@@ -33,7 +33,13 @@ export function CommentList(props: ResourceListProps) {
         <p className="text-3xl">📋</p>
         <p className="text-lg font-semibold">No discussions yet.</p>
         <p className="text-muted-foreground/60 text-sm">Be the first to discuss this challenge!</p>
-        <LinkButton size="xs" variant="secondary" className="mt-2" target="_blank" href={`${REPO}/issues/${challenge.no}`}>
+        <LinkButton
+          size="xs"
+          variant="secondary"
+          className="mt-2"
+          target="_blank"
+          href={`${REPO}/issues/${challenge.no}`}
+        >
           Add Comment
         </LinkButton>
       </div>
