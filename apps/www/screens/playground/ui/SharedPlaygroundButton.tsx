@@ -45,8 +45,6 @@ function SharePlaygroundButton(props: SharePlaygroundButtonProps) {
       {} as Record<string, any>,
     );
 
-    console.log(changedFiles);
-
     const code = JSON.stringify(changedFiles, null, 2);
     const url = `${DOMAIN}/play?code=${encodeURIComponent(code)}&template=${props.template}`;
 
