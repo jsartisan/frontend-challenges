@@ -8,17 +8,16 @@ jobs:
   start:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
-      - uses: pnpm/action-setup@v2
+      # Uses the pnpm version from package.json's "packageManager".
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v6
         with:
-          version: 9.6.0
-          cache: true  # handles caching automatically
+          node-version: 26
+          cache: pnpm
 
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 18
-          # ⛔️ don't add cache: 'pnpm' here
+      - run: pnpm install --frozen-lockfile
 
-      - run: pnpm install --frozen-lockfile --prefer-offline
       - run: pnpm exec esno apps/www/scripts/actions/loader.ts ${{ github.token }} issue-pr
