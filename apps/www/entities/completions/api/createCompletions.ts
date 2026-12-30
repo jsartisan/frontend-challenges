@@ -1,6 +1,6 @@
 const STORAGE_KEY = "fc-completions";
 
-export function createCompletion({ challenge_id }: { challenge_id: number; user_id?: string }) {
+export function createCompletion({ challenge_id }: { challenge_id: number }) {
   if (typeof window === "undefined") return Promise.resolve({ success: false });
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
