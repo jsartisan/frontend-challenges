@@ -1,7 +1,7 @@
 import { JsonLd } from "~/shared/ui/JsonLd";
-import { BlogDetail } from "~/entities/blog/ui";
 import { toDescription } from "~/shared/lib/seo";
 import { getBlogBySlug } from "~/entities/blog/api";
+import { BlogDetail } from "~/entities/blog/ui/BlogDetail";
 import { blogPostJsonLd } from "~/shared/lib/structuredData";
 
 async function BlogDetailPage(props: PageProps<"/blog/[slug]">) {

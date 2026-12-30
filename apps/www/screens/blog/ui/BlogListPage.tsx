@@ -1,5 +1,5 @@
-import { BlogList } from "~/entities/blog/ui";
 import { getAllBlogs } from "~/entities/blog/api";
+import { BlogList } from "~/entities/blog/ui/BlogList";
 
 function BlogListPage() {
   const blogs = getAllBlogs();

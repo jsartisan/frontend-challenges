@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, Link } from "~/components/ui";
 
 import type { BlogListProps } from "../model";
