@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>URLSearchParams <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23typescript-999" alt="#typescript"/> <img src="https://img.shields.io/badge/-%23browser--api-999" alt="#browser-api"/> <img src="https://img.shields.io/badge/-%23url-999" alt="#url"/> <img src="https://img.shields.io/badge/-%23polyfill-999" alt="#polyfill"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/649-urlsearchparams" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 `URLSearchParams` is the browser's tool for reading and building query strings like `?q=shoes&size=9`. Write your own class, `MyURLSearchParams`, that covers the everyday part of it, without using the built-in `URLSearchParams`, `URL`, `decodeURIComponent` or `encodeURIComponent`.
 
 Think of it as an ordered list of `[name, value]` pairs. Unlike a `Map`, the same name can show up more than once, and order is kept.
@@ -59,3 +61,6 @@ new MyURLSearchParams({ q: "salt & pepper", city: "München" }).toString();
 ```
 
 **Follow-up:** add `sort()`, which orders entries by name and keeps the original order for entries with the same name.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,649,typescript&title=649%20-%20URLSearchParams%20-%20typescript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A649+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

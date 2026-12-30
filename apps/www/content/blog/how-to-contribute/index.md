@@ -23,7 +23,7 @@ Once an issue has been created, We will review it and then pick it up as soon as
 
 There are two ways to add a question to FrontendChallenges.
 
-1. Go to the [submission page](https://frontend-challenges.com/submit) and fill out the form. This will create a new issue on GitHub. Behind the sceeen, our github workflows will then create a new branch and pull request for it. This will then be reviewed and merged into the main branch.
+1. Go to the [submission page](https://frontend-challenges.pawan.dev/submit) and fill out the form. This will create a new issue on GitHub. Behind the sceeen, our github workflows will then create a new branch and pull request for it. This will then be reviewed and merged into the main branch.
 2. Fork the repository, create a new branch, add your question to the `questions` folder and then create a pull request. This will then be reviewed and merged into the main branch.
 
 Obviously Option #1 is much easier, but the choice is yours.

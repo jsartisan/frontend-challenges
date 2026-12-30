@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Skip Link and Visually Hidden Text <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23css-999" alt="#css"/> <img src="https://img.shields.io/badge/-%23accessibility-999" alt="#accessibility"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/732-skip-link-and-visually-hidden-text" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Some content on a page is meant for screen reader users only: the label of an icon button, a word that gives a badge its meaning, or a form label that the design shows as placeholder text. Hiding it with `display: none` or `visibility: hidden` removes it from the accessibility tree as well, so screen readers never announce it. Keyboard users have a related problem: on every page they must Tab through the whole header before they reach the content, unless the page gives them a skip link.
 
 You are given the header and first section of a bookshop page. The markup is already accessible: the icon buttons have `.visually-hidden` text, the search field has a `.visually-hidden` label, and the first element in the body is a `.skip-link` that points to `<main id="main" tabindex="-1">`. Write only CSS in `styles.css` (no JavaScript, and no changes to the HTML) so that the page meets these requirements.
@@ -33,3 +35,6 @@ after the first Tab
 ```
 
 The colors, layout and the ticker animation are already provided in a hidden stylesheet, so you can focus on hiding, revealing and focus styles.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,732,vanilla&title=732%20-%20Skip%20Link%20and%20Visually%20Hidden%20Text%20-%20vanilla&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A732+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

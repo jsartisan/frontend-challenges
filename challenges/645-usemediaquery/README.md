@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>useMediaQuery <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23react-999" alt="#react"/> <img src="https://img.shields.io/badge/-%23hooks-999" alt="#hooks"/> <img src="https://img.shields.io/badge/-%23browser%20api-999" alt="#browser api"/> <img src="https://img.shields.io/badge/-%23responsive-999" alt="#responsive"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/645-usemediaquery" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Implement a custom React hook `useMediaQuery(query, defaultValue)` that tells a component whether a CSS media query currently matches, and re-renders the component when that changes.
 
 ```js
@@ -35,3 +37,6 @@ function Layout() {
 Drag the browser window narrower than 768px and the layout switches to the mobile one. Drag it wider and the sidebar comes back, with no page reload.
 
 Bonus: think about which built-in React hook is designed for subscribing to a value that lives outside React.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,645,react&title=645%20-%20useMediaQuery%20-%20react&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A645+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

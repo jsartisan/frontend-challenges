@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Rate Limiter <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23javascript-999" alt="#javascript"/> <img src="https://img.shields.io/badge/-%23promises-999" alt="#promises"/> <img src="https://img.shields.io/badge/-%23async-999" alt="#async"/> <img src="https://img.shields.io/badge/-%23timers-999" alt="#timers"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/701-rate-limiter" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Many APIs only let you make a fixed number of requests in a time window, for example 2 requests per second. Go over it and you get `429 Too Many Requests`. Throttle and debounce are no help here, because they drop calls, and every one of these requests still has to happen. What you want is a wrapper that lets calls through while there is room and holds the rest in a queue until the window frees up.
 
 Write `rateLimit(fn, { limit, interval })`. It returns a function that takes the same arguments as `fn` and returns a promise of its result. No more than `limit` calls of `fn` may start in any `interval` milliseconds.
@@ -39,3 +41,6 @@ limited(); // starts at 1600ms, when the call from 600ms leaves the window
 - `queued` is a read-only property with the number of calls waiting to start.
 - Each rate-limited function has its own window and queue.
 - Use `Date.now()` and `setTimeout` for timing. Don't poll with `setInterval`.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,701,typescript&title=701%20-%20Rate%20Limiter%20-%20typescript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A701+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

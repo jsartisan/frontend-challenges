@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Combine Abort Signals <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23typescript-999" alt="#typescript"/> <img src="https://img.shields.io/badge/-%23browser--api-999" alt="#browser-api"/> <img src="https://img.shields.io/badge/-%23abort--controller-999" alt="#abort-controller"/> <img src="https://img.shields.io/badge/-%23async-999" alt="#async"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/734-combine-abort-signals" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Real requests usually have more than one reason to stop. A search box wants to cancel the old request when the user types again, the page wants to cancel everything when the user navigates away, and you also want a hard time limit so a slow server can't hang the UI. `fetch` only takes one `signal`, so you need a way to merge several signals into one.
 
 Modern browsers ship `AbortSignal.any()` and `AbortSignal.timeout()` for this, but older ones don't. Write your own versions, without using either of them.
@@ -32,3 +34,6 @@ signal.reason;  // "new query"
 
 - Returns a new `AbortSignal` that aborts after `ms` milliseconds.
 - Its `reason` is a `DOMException` whose `name` is `"TimeoutError"`.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,734,typescript&title=734%20-%20Combine%20Abort%20Signals%20-%20typescript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A734+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

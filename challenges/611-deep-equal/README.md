@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Deep Equal <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23javascript-999" alt="#javascript"/> <img src="https://img.shields.io/badge/-%23objects-999" alt="#objects"/> <img src="https://img.shields.io/badge/-%23recursion-999" alt="#recursion"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/611-deep-equal" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 `===` only tells you whether two values are the *same reference*. Two objects that look identical, like the props of a component before and after a re-render, or a form's saved state and its current state, are still "not equal" to it. To know whether anything actually changed, you need to compare the values themselves, all the way down.
 
 Write a function `deepEqual(a, b)` that returns `true` when `a` and `b` hold the same data and `false` otherwise.
@@ -20,3 +22,6 @@ deepEqual({ a: undefined }, {}); // false
 - Two objects with **different prototypes** are never equal, so `new Point(1, 2)` does not equal `{ x: 1, y: 2 }`. Instances of the same class are compared like plain objects.
 - **Functions** are only equal to themselves.
 - The inputs may contain **circular references**. Your function must not overflow the stack on them.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,611,typescript&title=611%20-%20Deep%20Equal%20-%20typescript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A611+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

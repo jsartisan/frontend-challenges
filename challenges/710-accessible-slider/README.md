@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Accessible Slider <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23javascript-999" alt="#javascript"/> <img src="https://img.shields.io/badge/-%23accessibility-999" alt="#accessibility"/> <img src="https://img.shields.io/badge/-%23dom-999" alt="#dom"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/710-accessible-slider" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Volume controls, price filters and zoom levels are often built from a `<div>` with a draggable thumb. It looks fine, but a keyboard user can't move it and a screen reader announces nothing. The [WAI-ARIA slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) describes the roles, states and keys that make a custom slider usable without a mouse.
 
 Write a function `createSlider(element, config)` that turns an empty element into an accessible slider:
@@ -64,3 +66,6 @@ const slider = createSlider(document.getElementById("volume"), {
 slider.setValue(14); // snaps to 10
 slider.getValue();   // 10
 ```
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,710,javascript&title=710%20-%20Accessible%20Slider%20-%20javascript&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A710+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->

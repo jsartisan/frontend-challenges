@@ -1,3 +1,5 @@
+<!--info-header-start--><h1>Testimonials Grid <img src="https://img.shields.io/badge/-medium-d9901a" alt="medium"/> <img src="https://img.shields.io/badge/-%23css-999" alt="#css"/> <img src="https://img.shields.io/badge/-%23layout-999" alt="#layout"/> <img src="https://img.shields.io/badge/-%23grid-999" alt="#grid"/></h1><blockquote><p>by Pawan Kumar <a href="https://github.com/jsartisan" target="_blank">@jsartisan</a></p></blockquote><p><a href="https://frontend-challenges.pawan.dev/challenges/647-testimonials-grid" target="_blank"><img src="https://img.shields.io/badge/-Take%20the%20Challenge-0d99ff?logo=javascript&logoColor=white" alt="Take the Challenge"/></a> </p><!--info-header-end-->
+
 Testimonial walls are a common marketing section: a handful of quote cards of different sizes arranged in a grid that reflows from a single column on a phone to an asymmetric "bento" layout on a desktop. It is a good exercise in CSS Grid, especially named areas and items that span several tracks.
 
 You are given the markup for five testimonial cards. Write only CSS in `styles.css` (no JavaScript, and no changes to the HTML) so that the page meets these requirements.
@@ -48,3 +50,6 @@ You are given the markup for five testimonial cards. Write only CSS in `styles.c
 The colors and typography are already provided, so you can focus on the layout.
 
 Credit: the idea comes from the Frontend Mentor challenge [Testimonials grid section](https://www.frontendmentor.io/challenges/testimonials-grid-section-Nnw6J7Un7). This version uses its own markup, content and requirements.
+
+
+<!--info-footer-start--><br><a href="../../README.md" target="_blank"><img src="https://img.shields.io/badge/-Back-grey" alt="Back"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues/new?template=answer.md&labels=answer,647,vanilla&title=647%20-%20Testimonials%20Grid%20-%20vanilla&body=" target="_blank"><img src="https://img.shields.io/badge/-Share%20your%20Solutions-teal" alt="Share your Solutions"/></a> <a href="https://github.com/jsartisan/frontend-challenges/issues?q=label%3A647+label%3Aanswer+sort%3Areactions-%2B1-desc" target="_blank"><img src="https://img.shields.io/badge/-Check%20out%20Solutions-de5a77?logo=awesome-lists&logoColor=white" alt="Check out Solutions"/></a> <!--info-footer-end-->
