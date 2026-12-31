@@ -41,25 +41,28 @@ export function Footer() {
               <Icon name="linkedin" size="sm" />
             </a>
           </div>
-          <p className="flex flex-wrap justify-center gap-3 font-medium sm:justify-start sm:gap-4">
-            <Link className="text-muted-foreground hover:text-muted-foreground/80" href="/challenges">
+          <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 font-medium sm:justify-start">
+            <Link className="text-muted-foreground hover:text-muted-foreground/80 py-1" href="/challenges">
               Challenges
             </Link>
-            <Link className="text-muted-foreground hover:text-muted-foreground/80" href="/play">
+            <Link className="text-muted-foreground hover:text-muted-foreground/80 py-1" href="/roadmaps">
+              Roadmaps
+            </Link>
+            <Link className="text-muted-foreground hover:text-muted-foreground/80 py-1" href="/play">
               Playground
             </Link>
             <a
-              className="text-muted-foreground hover:text-muted-foreground/80"
+              className="text-muted-foreground hover:text-muted-foreground/80 py-1"
               target="_blank"
               rel="noopener noreferrer"
               href={FEEDBACK_URL}
             >
               Feedback
             </a>
-            <Link className="text-muted-foreground hover:text-muted-foreground/80" href="/blog">
+            <Link className="text-muted-foreground hover:text-muted-foreground/80 py-1" href="/blog">
               Blog
             </Link>
-            <Link className="text-muted-foreground hover:text-muted-foreground/80" href="/blog/how-to-contribute">
+            <Link className="text-muted-foreground hover:text-muted-foreground/80 py-1" href="/blog/how-to-contribute">
               Contribute
             </Link>
           </p>

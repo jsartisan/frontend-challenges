@@ -90,7 +90,8 @@ export function File(props: FileProps) {
 
   return (
     <>
-      <div className="h-full w-full grow flex-col overflow-hidden">
+      {/* Below sm the panels stack in an auto-height grid, so the editor needs a definite height or Monaco grows without limit. */}
+      <div className="flex h-[70svh] w-full grow flex-col overflow-hidden sm:h-full">
         <div className="min-h-auto border-border flex items-center gap-2 border-b p-1">
           <Button variant="ghost" size="sm" onPress={() => onPrettify({ tabSize: editorTabSize })} type="button">
             <Icon name="tidy" />
@@ -178,16 +179,18 @@ export function File(props: FileProps) {
             </MenuTrigger>
           </div>
         </div>
-        <MonacoEditor
-          fontSize={editorFontSize}
-          tabSize={editorTabSize}
-          onChange={onChange}
-          template={template}
-          path={path}
-          files={files}
-          file={file}
-          readOnly={isTestFile && false}
-        />
+        <div className="min-h-0 grow">
+          <MonacoEditor
+            fontSize={editorFontSize}
+            tabSize={editorTabSize}
+            onChange={onChange}
+            template={template}
+            path={path}
+            files={files}
+            file={file}
+            readOnly={isTestFile && false}
+          />
+        </div>
       </div>
     </>
   );

@@ -27,7 +27,7 @@ export function FormFields(props: AnswerFieldsProps) {
   const { form } = props;
 
   return (
-    <div className="mt-6 grid grow grid-cols-2 gap-3">
+    <div className="mt-6 grid grow grid-cols-1 gap-3 md:grid-cols-2">
       <Card className="flex h-full flex-col gap-4 p-4">
         {/* Title Field */}
         <FormField
