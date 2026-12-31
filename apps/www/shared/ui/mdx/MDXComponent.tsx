@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { getMDXComponent } from "mdx-bundler/client";
 
 import { cn } from "~/utils/helpers";
@@ -12,7 +12,8 @@ type MDXComponentProps = {
 };
 
 function MDXComponent(props: MDXComponentProps) {
-  const Comp = getMDXComponent(props.code);
+  // A new component on every render would remount the content and drop its state, such as revealed steps.
+  const Comp = useMemo(() => getMDXComponent(props.code), [props.code]);
 
   return (
     <div className={cn("flex flex-col gap-2", props.className)}>

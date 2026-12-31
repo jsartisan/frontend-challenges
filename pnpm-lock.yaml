@@ -81,6 +81,12 @@ importers:
 
   apps/www:
     dependencies:
+      '@codemirror/state':
+        specifier: ^6.4.1
+        version: 6.4.1
+      '@codemirror/view':
+        specifier: ^6.34.2
+        version: 6.34.2
       '@codesandbox/sandpack-react':
         specifier: ^2.20.0
         version: 2.20.0(@lezer/common@1.2.3)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)

@@ -36,7 +36,7 @@ Read-only. Checks that the launched pid is alive, that the process listening on 
 node .claude/skills/verify/scripts/journey.cjs <journey> [--headed]
 ```
 
-Journeys: `challenge-editor`, `mark-complete`, `challenge-filters`, `spotlight-search`, `playground`. Each feature file in [features/](features/README.md) says what its journey proves and how to drive the same path by hand.
+Journeys: `challenge-editor`, `mark-complete`, `challenge-filters`, `spotlight-search`, `playground`, `solution-tab`. Each feature file in [features/](features/README.md) says what its journey proves and how to drive the same path by hand.
 
 For a change no journey covers, add a journey file to `journeys/`. It exports `async ({ page, context, base, step, expect }) => {}`:
 

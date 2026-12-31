@@ -34,3 +34,4 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 - [Challenge filters](./challenge-filters.md) covers the list's text search and type filter.
 - [Spotlight search](./spotlight-search.md) covers the header search palette, its keyboard shortcut and its empty state.
 - [Playground](./playground.md) covers free-form code with a live preview that persists.
+- [Solution tab](./solution-tab.md) covers the step-by-step solution walkthrough and its runnable demos.

@@ -2,15 +2,19 @@ import dynamic from "next/dynamic";
 
 import { Skeleton } from "~/components/ui";
 
+import { Step, Steps } from "./Steps";
 import { CodeBlock } from "./CodeBlock";
 
 const Sandpack = dynamic(() => import("./Sandpack").then((mod) => mod.Sandpack), {
   ssr: false,
-  loading: () => <Skeleton className="h-20" />,
+  // about the height of a demo: the editor plus its tests or preview pane
+  loading: () => <Skeleton className="my-2 h-96" />,
 });
 
 export const components = {
   Sandpack,
+  Steps,
+  Step,
   pre: CodeBlock,
   h2: (props: any) => <h2 className="mb-3 mt-6 text-2xl font-bold" {...props} />,
   h3: (props: any) => <h3 className="mt-3 text-base font-semibold" {...props} />,

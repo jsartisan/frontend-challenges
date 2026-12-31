@@ -16,6 +16,7 @@ import { LayoutChanger } from "~/features/code-editor/ui/LayoutChanger";
 import { ResizableLayout } from "~/features/code-editor/ui/ResizableLayout";
 import { TemplateChanger } from "~/features/code-editor/ui/TemplateChanger";
 import { BreadcrumbSkeleton } from "~/screens/challenge/ui/BreadcrumbSkeleton";
+import { SolutionWalkthrough } from "~/entities/challenge/ui/SolutionWalkthrough";
 import { MarkCompleteButton } from "~/entities/completions/ui/MarkCompleteButton";
 import { useChallengeFiles } from "~/features/code-editor/hooks/useChallengeFiles";
 import { ShareSolutionButton } from "~/features/code-editor/ui/ShareSolutionButton";
@@ -81,6 +82,7 @@ type QuestionInnerProps = {
 function QuestionInner(props: QuestionInnerProps) {
   const { challenge, relatedHubs, setTemplate, template } = props;
   const { layout, setLayout } = useLayout();
+  const solution = challenge.solution?.["en"];
 
   return (
     <div className="flex h-full w-full flex-col gap-4 p-4">
@@ -103,6 +105,15 @@ function QuestionInner(props: QuestionInnerProps) {
                 id: "description",
                 children: <Description challenge={challenge} relatedHubs={relatedHubs} />,
               },
+              ...(solution
+                ? [
+                    {
+                      title: "Solution",
+                      id: "solution",
+                      children: <SolutionWalkthrough challenge={challenge} solution={solution} template={template} />,
+                    },
+                  ]
+                : []),
               {
                 title: "Submissions",
                 id: "submissions",
