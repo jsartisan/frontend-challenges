@@ -22,9 +22,9 @@ function RoadmapDetail(props: RoadmapDetailProps) {
           ))}
         </div>
       )}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-8">
         {roadmap.topics.map((topic) => (
-          <div className="flex flex-col gap-1" key={`topic-${topic.title}`}>
+          <div className="flex flex-col gap-2" key={`topic-${topic.title}`}>
             <h2 className="text-base font-semibold">{topic.title}</h2>
             {topic.description && <p className="text-muted-foreground text-sm">{topic.description}</p>}
             <ChallengeList challenges={topic.challenges} />

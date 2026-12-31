@@ -1,27 +1,17 @@
-import { Card, Link } from "~/components/ui";
+import { Link } from "~/components/ui";
 
 import type { BlogListProps } from "../model";
 
-/**
- * Displays a grid of blog post cards
- */
 export function BlogList({ blogs }: BlogListProps) {
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div role="list" className="border-border divide-border bg-card flex flex-col divide-y rounded border">
       {blogs.map((blog) => (
-        <Card key={blog.path} className="flex items-center space-x-6 px-4 py-4 md:px-6" role="listitem">
-          <div className="flex grow flex-col gap-2">
-            <div className="space-y-1">
-              <div className="flex flex-col space-y-2">
-                <div className="text-2xl">{blog.emoji}</div>
-                <div className="text-muted-foreground text-xs font-medium">{blog.published_at}</div>
-                <Link className="text-base font-medium hover:underline" href={`${blog.path}`}>
-                  {blog.title}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Card>
+        <div key={blog.path} className="flex items-baseline gap-4 px-4 py-3" role="listitem">
+          <span className="text-muted-foreground w-24 shrink-0 text-sm tabular-nums">{blog.published_at}</span>
+          <Link className="font-medium hover:underline" href={`${blog.path}`}>
+            {blog.title}
+          </Link>
+        </div>
       ))}
     </div>
   );

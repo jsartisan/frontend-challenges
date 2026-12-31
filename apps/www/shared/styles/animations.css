@@ -48,23 +48,3 @@
     }
   }
 }
-
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes revolve {
-  0% {
-    --angle: 0deg;
-  }
-
-  to {
-    --angle: 360deg;
-  }
-}
-
-.animate-revolve {
-  animation: revolve var(--duration, 50s) linear infinite;
-}

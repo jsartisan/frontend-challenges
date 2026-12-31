@@ -6,12 +6,8 @@ async function RoadmapsListPage() {
 
   return (
     <>
-      <div className="text-3xl font-bold">Roadmaps</div>
-      <div className="text-muted-foreground w-full pb-6 pt-3 leading-relaxed md:w-3/4">
-        Roadmaps are a collection of challenges and quizzes that are designed to help you learn a specific language,
-        framework, or topic. Each Roadmaps is curated by the community and is designed to help you learn a specific
-        topic from scratch.
-      </div>
+      <h1 className="text-3xl font-bold">Roadmaps</h1>
+      <p className="text-muted-foreground pb-6 pt-3">Challenges grouped by topic, in the order to solve them.</p>
       <RoadmapList roadmaps={roadmaps} />
     </>
   );

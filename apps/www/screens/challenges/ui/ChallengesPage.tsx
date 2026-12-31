@@ -12,9 +12,8 @@ export async function ChallengesPage() {
       <header className="flex flex-col gap-4 pb-6 sm:flex-row sm:justify-between sm:gap-8 sm:pb-0">
         <div>
           <h1 className="text-3xl font-bold">Frontend Coding Challenges</h1>
-          <p className="text-muted-foreground w-full pt-3 leading-relaxed sm:pb-6 md:w-2/4">
-            Frontend Challenges is a collection of frontend interview questions and answers. It is designed to help you
-            prepare for frontend interviews. It&apos;s free and open source.
+          <p className="text-muted-foreground pt-3 leading-relaxed sm:pb-6">
+            Frontend interview questions you solve in the browser, with tests to check your answer.
           </p>
         </div>
         <CompletionStats challenges={challenges} />

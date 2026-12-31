@@ -1,5 +1,4 @@
 import { Hero } from "~/screens/home/ui/Hero";
-import { Community } from "~/screens/home/ui/Community";
 import { CategoryList } from "~/entities/category/ui/CategoryList";
 import { Leaderboard } from "~/features/leaderboard/ui/Leaderboard";
 import { getChallenges } from "~/entities/challenge/api/getChallenges";
@@ -16,11 +15,10 @@ export async function HomePage() {
     <>
       <Hero />
       <CategoryList categories={categories} />
-      <div className="flex flex-col gap-8 py-4 lg:flex-row">
+      <div className="flex flex-col gap-8 pb-16 pt-4 lg:flex-row">
         <RecentlyAddedChallenges challenges={sortedChallenges} className="min-w-0 flex-grow" />
         <Leaderboard className="lg:w-4/12 lg:shrink-0" />
       </div>
-      <Community />
     </>
   );
 }

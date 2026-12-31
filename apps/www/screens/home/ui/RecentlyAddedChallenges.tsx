@@ -12,11 +12,8 @@ export function RecentlyAddedChallenges(props: RecentlyAddedChallengesProps) {
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      <div className="flex flex-col gap-1">
-        <h3 className="text-xl font-bold">Recently Added</h3>
-        <p className="text-muted-foreground">The newest challenges added by the community</p>
-      </div>
-      <ChallengeList showTypeIcon challenges={challenges} />
+      <h2 className="text-xl font-bold">Recently added</h2>
+      <ChallengeList challenges={challenges} />
     </div>
   );
 }

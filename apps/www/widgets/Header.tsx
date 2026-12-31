@@ -1,10 +1,10 @@
 import dynamic from "next/dynamic";
-import { ChatBubbleIcon, GitHubLogoIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";
+import { GitHubLogoIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";
 
 import { Logo } from "~/shared/ui/Logo";
 import { Skeleton } from "~/components/ui/skeleton";
 import { FEEDBACK_URL, REPO } from "~/shared/config/paths";
-import { Button, Icon, Link, LinkButton, Separator } from "~/components/ui";
+import { Button, Icon, Link, LinkButton } from "~/components/ui";
 import { MenuTrigger, Menu, MenuItem, MenuSeparator } from "~/components/ui/dropdown-menu";
 
 const SpotLight = dynamic(() => import("~/widgets/Spotlight").then((mod) => mod.Spotlight), {
@@ -31,6 +31,9 @@ export function Header() {
                   <MenuItem href="/roadmaps">Roadmaps</MenuItem>
                   <MenuItem href="/play">Playground</MenuItem>
                   <MenuItem href="/blog">Blog</MenuItem>
+                  <MenuItem href={FEEDBACK_URL} target="_blank">
+                    Feedback
+                  </MenuItem>
                   <MenuSeparator />
                   <MenuItem href="/submit/question">Submit a question</MenuItem>
                   <MenuItem href="/submit/quiz">Submit a quiz</MenuItem>
@@ -56,42 +59,16 @@ export function Header() {
                     <Icon name="caret-down" className="-me-1" />
                   </Button>
                   <Menu placement="bottom start">
-                    <MenuItem href="/submit/question" className="flex-col items-start">
-                      <div>Question</div>
-                      <div className="text-muted-foreground/60 text-xs">
-                        Question are the challenges that require coding.
-                      </div>
-                    </MenuItem>
-                    <MenuItem href="/submit/quiz" className="flex-col items-start">
-                      <div>Quiz</div>
-                      <div className="text-muted-foreground/60 text-xs">
-                        Quiz tests the concepts but don't require coding.
-                      </div>
-                    </MenuItem>
-                    <MenuItem href="/submit/theory" className="flex-col items-start">
-                      <div>Theory</div>
-                      <div className="text-muted-foreground/60 text-xs">
-                        Theory challenge are just one-liner questions.
-                      </div>
-                    </MenuItem>
+                    <MenuItem href="/submit/question">Question</MenuItem>
+                    <MenuItem href="/submit/quiz">Quiz</MenuItem>
+                    <MenuItem href="/submit/theory">Theory</MenuItem>
                   </Menu>
                 </MenuTrigger>
               </div>
             </div>
-            <div className="ms-auto flex h-full items-center gap-3">
-              <LinkButton
-                variant="secondary"
-                href={FEEDBACK_URL}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Send feedback"
-              >
-                <ChatBubbleIcon />
-                <span className="hidden sm:inline">Feedback</span>
-              </LinkButton>
+            <div className="ms-auto flex h-full items-center gap-2">
               <CompletionStats />
-              <Separator orientation="vertical" className="mx-1 hidden md:flex" />
-              <LinkButton variant="ghost" size="icon" href={REPO} target="_blank" rel="noreferrer">
+              <LinkButton variant="ghost" size="icon" href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub">
                 <GitHubLogoIcon />
               </LinkButton>
             </div>
