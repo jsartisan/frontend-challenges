@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { useTheme } from "next-themes";
 import { SandpackCodeViewer, SandpackProvider } from "@codesandbox/sandpack-react";
 
@@ -13,25 +12,23 @@ export const CodeBlock = ({ children }: CodeBlockProps) => {
   const filename = meta?.split(" ")[0];
 
   return (
-    <Suspense fallback={<pre className="h-20">{code}</pre>}>
-      <SandpackProvider
-        options={{
-          classes: {
-            "sp-code-editor": "border! border-border! rounded!",
-            "sp-editor-viewer": "rounded!",
-          },
-        }}
-        theme={resolvedTheme === "dark" ? "dark" : "light"}
-        template="vanilla"
-        files={{
-          [filename || "index.js"]: {
-            code: code ? code.trim() : "",
-            active: true,
-          },
-        }}
-      >
-        <SandpackCodeViewer />
-      </SandpackProvider>
-    </Suspense>
+    <SandpackProvider
+      options={{
+        classes: {
+          "sp-code-editor": "border! border-border! rounded!",
+          "sp-editor-viewer": "rounded!",
+        },
+      }}
+      theme={resolvedTheme === "dark" ? "dark" : "light"}
+      template="vanilla"
+      files={{
+        [filename || "index.js"]: {
+          code: code ? code.trim() : "",
+          active: true,
+        },
+      }}
+    >
+      <SandpackCodeViewer />
+    </SandpackProvider>
   );
 };

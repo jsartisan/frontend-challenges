@@ -1,22 +1,13 @@
-import dynamic from "next/dynamic";
 import { ComponentPropsWithoutRef } from "react";
 
 import type { RelatedHub } from "~/entities/challenge/lib/getRelatedHubs";
 
 import { cn } from "~/utils/helpers";
-import { Skeleton } from "~/components/ui";
 import { Badge, BadgeProps } from "~/components/ui/badge";
 import { MDXComponent } from "~/shared/ui/mdx/MDXComponent";
 import { Challenge } from "~/entities/challenge/model/types";
 import { RelatedHubs } from "~/entities/challenge/ui/RelatedHubs";
-
-const EditChallengeDropdown = dynamic(
-  () => import("~/entities/challenge/ui/EditChallengeDropdown").then((mod) => mod.EditChallengeDropdown),
-  {
-    ssr: false,
-    loading: () => <Skeleton className="secondary size-6" />,
-  },
-);
+import { EditChallengeDropdown } from "~/entities/challenge/ui/EditChallengeDropdown";
 
 type DescriptionProps = ComponentPropsWithoutRef<"div"> & {
   challenge: Challenge;

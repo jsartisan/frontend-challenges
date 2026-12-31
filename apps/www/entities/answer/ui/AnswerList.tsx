@@ -41,14 +41,15 @@ export function AnswerList(props: AnswerListProps) {
     return (
       <div className={cn("flex flex-col gap-4", className)} {...rest}>
         {[...Array(3)].map((_, index) => (
+          // Same box as an answer row below: 36px avatar, a 14px name line and a 20px title line, a 36px button.
           <div className="flex items-center gap-4" key={index}>
             <Skeleton className="flex h-9 w-9 shrink-0 overflow-hidden rounded-full" />
-            <div className="flex grow flex-col gap-2">
-              <Skeleton className="h-4 w-1/2 rounded-sm" />
-              <Skeleton className="h-4 w-3/4 rounded-sm" />
+            <div className="flex grow flex-col gap-1">
+              <Skeleton className="h-3.5 w-1/2 rounded-sm" />
+              <Skeleton className="h-5 w-3/4 rounded-sm" />
             </div>
             <div className="ml-auto">
-              <Skeleton className="h-8 w-8" />
+              <Skeleton className="size-9" />
             </div>
           </div>
         ))}

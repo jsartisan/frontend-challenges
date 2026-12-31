@@ -17,9 +17,16 @@ export default function CompletionStats(props: CompletionStatsProps) {
   return (
     <div className="flex flex-col justify-center gap-3">
       <div className="flex items-end gap-1">
-        <div className="box-trim flex items-center text-3xl font-bold">{completionsByCategory.length}</div>
+        {/* Completions load from the browser after the page, so the count starts at 0. Reserve room for as many
+            digits as the total, so the "/ total" next to it stays put when the count arrives or changes. */}
+        <div
+          className="box-trim flex items-center justify-end text-3xl font-bold tabular-nums"
+          style={{ minWidth: `${String(challenges.length).length}ch` }}
+        >
+          {completionsByCategory.length}
+        </div>
         <div className="text-muted-foreground/60 box-trim flex items-center">/</div>
-        <div className="text-muted-foreground/60 box-trim flex items-center">{challenges.length}</div>
+        <div className="text-muted-foreground/60 box-trim flex items-center tabular-nums">{challenges.length}</div>
       </div>
       <div className="text-muted-foreground box-trim flex w-max items-center">Challenges Solved</div>
     </div>

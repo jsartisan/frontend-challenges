@@ -4,6 +4,7 @@ import { getMDXComponent } from "mdx-bundler/client";
 import { cn } from "~/utils/helpers";
 
 import { components } from "./components";
+import { SandpackStyles } from "./SandpackStyles";
 
 type MDXComponentProps = {
   code: string;
@@ -15,6 +16,7 @@ function MDXComponent(props: MDXComponentProps) {
 
   return (
     <div className={cn("flex flex-col gap-2", props.className)}>
+      <SandpackStyles />
       <Comp components={components} />
     </div>
   );

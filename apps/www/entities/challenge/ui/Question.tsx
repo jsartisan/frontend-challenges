@@ -15,6 +15,7 @@ import { SandpackRoot } from "~/features/code-editor/ui/SandpackRoot";
 import { LayoutChanger } from "~/features/code-editor/ui/LayoutChanger";
 import { ResizableLayout } from "~/features/code-editor/ui/ResizableLayout";
 import { TemplateChanger } from "~/features/code-editor/ui/TemplateChanger";
+import { BreadcrumbSkeleton } from "~/screens/challenge/ui/BreadcrumbSkeleton";
 import { MarkCompleteButton } from "~/entities/completions/ui/MarkCompleteButton";
 import { useChallengeFiles } from "~/features/code-editor/hooks/useChallengeFiles";
 import { ShareSolutionButton } from "~/features/code-editor/ui/ShareSolutionButton";
@@ -26,7 +27,7 @@ import { getChallengeAnalyticsProperties } from "../lib/getChallengeAnalyticsPro
 
 const Breadcrumb = dynamic(() => import("~/screens/challenge/ui/Breadcrumb").then((mod) => mod.Breadcrumb), {
   ssr: false,
-  loading: () => <Skeleton className="pointer-coarse:h-9 h-6 w-40" />,
+  loading: () => <BreadcrumbSkeleton />,
 });
 
 const Preview = dynamic(() => import("~/features/code-editor/ui/Preview").then((mod) => mod.Preview), {
@@ -41,7 +42,8 @@ const Console = dynamic(() => import("~/features/code-editor/ui/Console").then((
 
 const Editor = dynamic(() => import("./Editor").then((mod) => mod.Editor), {
   ssr: false,
-  loading: () => <Skeleton className="h-full w-full" />,
+  // Below `sm` the panels stack and the editor is its tab bar plus a 70svh file (see File.tsx).
+  loading: () => <Skeleton className="h-[calc(70svh+--spacing(9)+3px)] w-full sm:h-full" />,
 });
 
 type QuestionProps = {

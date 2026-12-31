@@ -6,24 +6,17 @@ import type { Quiz } from "~/entities/challenge/model/types";
 import type { RelatedHub } from "~/entities/challenge/lib/getRelatedHubs";
 
 import { Card } from "~/components/ui/card";
-import { Skeleton } from "~/components/ui/skeleton";
 import { Solution } from "~/entities/challenge/ui/Solution";
 import { Description } from "~/entities/challenge/ui/Description";
 import { ResourceList } from "~/entities/resource/ui/ResourceList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui";
+import { BreadcrumbSkeleton } from "~/screens/challenge/ui/BreadcrumbSkeleton";
+import { MarkCompleteButton } from "~/entities/completions/ui/MarkCompleteButton";
 import { getChallengeAnalyticsProperties } from "~/entities/challenge/lib/getChallengeAnalyticsProperties";
-
-const MarkCompleteButton = dynamic(
-  () => import("~/entities/completions/ui/MarkCompleteButton").then((mod) => mod.MarkCompleteButton),
-  {
-    ssr: false,
-    loading: () => <Skeleton className="h-8 w-20" />,
-  },
-);
 
 const Breadcrumb = dynamic(() => import("~/screens/challenge/ui/Breadcrumb").then((mod) => mod.Breadcrumb), {
   ssr: false,
-  loading: () => <Skeleton className="h-8 w-28" />,
+  loading: () => <BreadcrumbSkeleton />,
 });
 
 type QuizChallengeProps = {

@@ -10,9 +10,19 @@ export function TopLeaderboardUserList() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col gap-4">
+      // The leaderboard always shows the top 7. Each placeholder row is built like a loaded row (same padding,
+      // border and line heights), so the list keeps its height when the data arrives.
+      <div className="flex flex-col" aria-busy="true">
         {[...Array(7)].map((_, index) => (
-          <Skeleton className="h-14 w-full" key={index} />
+          <div className="border-border flex flex-col gap-1 border-b px-3 py-2 md:px-4" key={index}>
+            <div className="flex h-6 items-center gap-2">
+              <Skeleton className="size-5 rounded-full" />
+              <Skeleton className="h-4 w-28" />
+            </div>
+            <div className="flex h-5 items-center">
+              <Skeleton className="h-3.5 w-32" />
+            </div>
+          </div>
         ))}
       </div>
     );
