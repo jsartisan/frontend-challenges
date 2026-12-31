@@ -6,6 +6,7 @@ import { useSandpack } from "@codesandbox/sandpack-react";
 import { track } from "~/shared/lib/analytics";
 import { MDXComponent } from "~/shared/ui/mdx/MDXComponent";
 import { setLocalStorageItem } from "~/shared/lib/localStorage";
+import { TEMPLATES } from "~/entities/challenge/model/templates";
 import { SandpackBaseProvider } from "~/shared/ui/mdx/SandpackBase";
 import { Question, SupportedTemplates } from "~/entities/challenge/model/types";
 
@@ -33,6 +34,14 @@ export function SolutionWalkthrough(props: SolutionWalkthroughProps) {
       template: Object.keys(challenge.templateFiles)[0] as SupportedTemplates,
       filesByTemplate: challenge.templateFiles,
       editorTemplate: template,
+      wouldOverwriteOwnCode: (files: string[]) => {
+        const starter = { ...TEMPLATES[template].files, ...challenge.templateFiles[template] };
+
+        return files.some((file) => {
+          const code = editor.current.files[file]?.code ?? "";
+          return code.trim() !== "" && code.trim() !== (starter[file]?.code ?? "").trim();
+        });
+      },
       copyToEditor: (files: Record<string, string>) => {
         const next = { ...editor.current.files };
 

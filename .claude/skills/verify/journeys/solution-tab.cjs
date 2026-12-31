@@ -44,6 +44,18 @@ module.exports = async ({ page, base, step, expect }) => {
   expect(saved && saved.includes("array.slice"), `localStorage holds the copied code (got ${saved})`);
   await step("chunk-copied", "Copy to my editor put step 3's code in the editor and saved it");
 
+  // the editor now holds code that isn't the starter, so copying step 2 over it asks first
+  await page.getByRole("button", { name: "Copy to my editor" }).first().click();
+  await page.getByText("Replace the code you wrote?").waitFor();
+  await step("chunk-confirm", "copying over the reader's own code asks before replacing it");
+  await page.getByRole("button", { name: "Cancel" }).click();
+  const kept = await page.evaluate(() => localStorage.getItem("fc:/challenges/86-chunk-javascript"));
+  expect(kept.includes("array.slice"), "Cancel keeps the reader's code");
+  await page.getByRole("button", { name: "Copy to my editor" }).first().click();
+  await page.getByRole("button", { name: "Replace", exact: true }).click();
+  await page.locator(".monaco-editor .view-lines", { hasText: "return []" }).first().waitFor();
+  await step("chunk-replaced", "Replace put step 2's code in the editor");
+
   await page.goto(`${base}/challenges/531-stopwatch`);
   await openSolution(page);
   await page.getByRole("button", { name: "Show all steps" }).click();

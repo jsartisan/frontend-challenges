@@ -101,21 +101,38 @@ function TestResults() {
 }
 
 function CopyToEditorButton(props: { files: string[] }) {
-  const { copyToEditor } = useSandpackBase();
+  const { copyToEditor, wouldOverwriteOwnCode } = useSandpackBase();
   const { sandpack } = useSandpack();
-  const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<"idle" | "confirm" | "copied">("idle");
 
   if (!copyToEditor) return null;
 
-  const onCopy = () => {
+  const copy = () => {
     copyToEditor(Object.fromEntries(props.files.map((file) => [file, sandpack.files[file].code])));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setState("copied");
+    setTimeout(() => setState("idle"), 2000);
   };
+
+  // copying can't be undone, so ask first when it would replace code the reader wrote
+  const onCopy = () => (wouldOverwriteOwnCode?.(props.files) ? setState("confirm") : copy());
+
+  if (state === "confirm") {
+    return (
+      <span className="flex items-center gap-1">
+        <span>Replace the code you wrote?</span>
+        <Button variant="ghost" size="xs" onPress={copy}>
+          Replace
+        </Button>
+        <Button variant="ghost" size="xs" onPress={() => setState("idle")}>
+          Cancel
+        </Button>
+      </span>
+    );
+  }
 
   return (
     <Button variant="ghost" size="xs" onPress={onCopy}>
-      {copied ? "Copied to your editor" : "Copy to my editor"}
+      {state === "copied" ? "Copied to your editor" : "Copy to my editor"}
     </Button>
   );
 }

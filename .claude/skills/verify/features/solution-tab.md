@@ -7,7 +7,7 @@ A challenge with a `solution.md` next to its `README.md` gets a Solution tab bes
 - `solution-steps` shows step 1 (a plan with no code) first; "Next: <title>" reveals one more step, "Show all steps" reveals the rest.
 - `solution-tests` runs a demo's code against the challenge's test file (inherited, not copied into `solution.md`) and lists the tests as "N of M tests pass" with a mark per test.
 - `solution-diff` highlights the lines that are new since the previous step's demo.
-- `solution-copy` "Copy to my editor" puts a demo's code in the challenge editor and saves it to `localStorage`.
+- `solution-copy` "Copy to my editor" puts a demo's code in the challenge editor and saves it to `localStorage`. When the editor holds code other than the starter code, it asks "Replace the code you wrote?" first.
 - `solution-preview` renders a React demo that inherits the challenge's `App.jsx`.
 
 ## How to get to it (user POV)
