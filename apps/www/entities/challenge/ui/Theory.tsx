@@ -6,24 +6,17 @@ import type { RelatedHub } from "~/entities/challenge/lib/getRelatedHubs";
 import type { Theory as TheoryType } from "~/entities/challenge/model/types";
 
 import { Footer } from "~/widgets/Footer";
-import { Skeleton } from "~/components/ui/skeleton";
 import { Badge, BadgeProps } from "~/components/ui";
 import { Solution } from "~/entities/challenge/ui/Solution";
 import { RelatedHubs } from "~/entities/challenge/ui/RelatedHubs";
+import { BreadcrumbSkeleton } from "~/screens/challenge/ui/BreadcrumbSkeleton";
+import { MarkCompleteButton } from "~/entities/completions/ui/MarkCompleteButton";
 import { EditChallengeDropdown } from "~/entities/challenge/ui/EditChallengeDropdown";
 import { getChallengeAnalyticsProperties } from "~/entities/challenge/lib/getChallengeAnalyticsProperties";
 
-const MarkCompleteButton = dynamic(
-  () => import("~/entities/completions/ui/MarkCompleteButton").then((mod) => mod.MarkCompleteButton),
-  {
-    ssr: false,
-    loading: () => <Skeleton className="h-8 w-20" />,
-  },
-);
-
 const Breadcrumb = dynamic(() => import("~/screens/challenge/ui/Breadcrumb").then((mod) => mod.Breadcrumb), {
   ssr: false,
-  loading: () => <Skeleton className="h-8 w-28" />,
+  loading: () => <BreadcrumbSkeleton />,
 });
 
 type TheoryChallengeProps = {

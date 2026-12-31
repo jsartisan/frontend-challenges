@@ -1,19 +1,11 @@
-import dynamic from "next/dynamic";
 import { ChatBubbleIcon, GitHubLogoIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";
 
 import { Logo } from "~/shared/ui/Logo";
-import { Skeleton } from "~/components/ui/skeleton";
+import { Spotlight } from "~/widgets/Spotlight";
 import { FEEDBACK_URL, REPO } from "~/shared/config/paths";
 import { Button, Icon, Link, LinkButton, Separator } from "~/components/ui";
+import CompletionStats from "~/features/header-completion-stats/ui/CompletionStats";
 import { MenuTrigger, Menu, MenuItem, MenuSeparator } from "~/components/ui/dropdown-menu";
-
-const SpotLight = dynamic(() => import("~/widgets/Spotlight").then((mod) => mod.Spotlight), {
-  loading: () => <Skeleton className="hidden h-8 w-20 md:flex" />,
-});
-
-const CompletionStats = dynamic(() => import("~/features/header-completion-stats/ui/CompletionStats"), {
-  loading: () => <Skeleton className="size-8" />,
-});
 
 export function Header() {
   return (
@@ -38,7 +30,7 @@ export function Header() {
                 </Menu>
               </MenuTrigger>
               <Logo className="size-9 shrink-0 justify-center md:size-auto" />
-              <SpotLight />
+              <Spotlight />
               <div className="hidden items-center gap-4 md:flex">
                 <Link href="/challenges" className="font-medium">
                   Challenges

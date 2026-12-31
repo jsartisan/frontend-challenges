@@ -54,7 +54,11 @@ export function MarkCompleteButton(props: ShareSolutionProps) {
             "text-(--color-fg-positive)": isCompleted,
           })}
         />
-        {isCompleted ? "Completed" : "Mark as complete"}
+        {/* Both labels share one grid cell so the button keeps the width of the longer one when it toggles. */}
+        <span className="grid">
+          <span className={cn("col-start-1 row-start-1", isCompleted && "invisible")}>Mark as complete</span>
+          <span className={cn("col-start-1 row-start-1", !isCompleted && "invisible")}>Completed</span>
+        </span>
       </Button>
       <Tooltip placement="bottom">{isCompleted ? "Mark as incomplete" : "Mark as complete"}</Tooltip>
     </TooltipTrigger>
