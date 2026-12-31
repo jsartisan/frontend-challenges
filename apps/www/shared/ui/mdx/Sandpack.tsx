@@ -1,84 +1,77 @@
 import React from "react";
-import { SandpackFile } from "@codesandbox/sandpack-react";
+import { useTheme } from "next-themes";
+import {
+  SandpackCodeEditor,
+  SandpackFile,
+  SandpackPreview,
+  SandpackProvider,
+  SandpackTests,
+} from "@codesandbox/sandpack-react";
 
-import { File } from "~/features/code-editor/ui/File";
 import { TEMPLATES } from "~/entities/challenge/model/constants";
 import { SupportedTemplates } from "~/entities/challenge/model/types";
-import { SandpackRoot } from "~/features/code-editor/ui/SandpackRoot";
+
+import { useSandpackBase } from "./SandpackBase";
 
 type SandpackProps = {
-  codeOnly?: boolean;
-  previewOnly?: boolean;
-  readOnly?: boolean;
-  template: SupportedTemplates;
-  children: React.ReactElement;
+  template?: SupportedTemplates;
+  children: React.ReactNode;
 };
 
-export function Sandpack(props: SandpackProps) {
-  const { children, template = "react" } = props;
+// Reads the code fences inside <Sandpack> into files. The fence meta names the file and can add
+// `hidden`, `active` or `readOnly`, for example ```jsx Stopwatch.jsx active
+function readFiles(children: React.ReactNode) {
+  return React.Children.toArray(children).reduce((result: Record<string, SandpackFile>, snippet) => {
+    if (!React.isValidElement(snippet)) return result;
 
-  // convert the children to an array
-  const codeSnippets = React.Children.toArray(children);
+    const code = (snippet.props as { children: React.ReactElement<Record<string, any>> }).children.props;
+    const [name, ...params] = (code.meta ?? "").split(" ");
 
-  // using the array.reduce method to reduce the children to an object containing
-  // filename as key then other properties like the code, if the file is hidden as
-  // properties
-  const files = codeSnippets.reduce((result: Record<string, SandpackFile>, codeSnippet: React.ReactElement) => {
-    const { props } = (codeSnippet.props as any).children;
-    let filePath; // path in the folder structure
-    let fileHidden = false; // if the file is available as a tab
-    let fileActive = false; // if the file tab is shown by default
-    let fileReadOnly = false; // if the file is read only
+    if (!name) throw new Error(`Code block in <Sandpack> is missing a filename: ${code.children}`);
 
-    if (props.meta) {
-      // get our metadata from the prop
-      const [name, ...params] = props.meta.split(" ");
-      filePath = "/" + name;
-      if (params.includes("hidden")) {
-        fileHidden = true;
-      }
-      if (params.includes("active")) {
-        fileActive = true;
-      }
+    const filePath = "/" + name;
 
-      if (params.includes("readOnly")) {
-        fileReadOnly = true;
-      }
-    } else {
-      // if no name is given to the file, we give them defaults based on
-      // the language
-      if (props.className === "language-js") {
-        filePath = "/App.js";
-      } else if (props.className === "language-css") {
-        filePath = "/styles.css";
-      } else {
-        throw new Error(`Code block is missing a filename: ${props.children}`);
-      }
-    }
-
-    if (result[filePath]) {
-      throw new Error(`File ${filePath} was defined multiple times. Each file snippet should have a unique path name`);
-    }
+    if (result[filePath]) throw new Error(`File ${filePath} is defined more than once in one <Sandpack>`);
 
     result[filePath] = {
-      code: props.children,
-      hidden: fileHidden,
-      active: fileActive,
-      readOnly: fileReadOnly,
+      code: code.children,
+      hidden: params.includes("hidden"),
+      active: params.includes("active"),
+      readOnly: params.includes("readOnly"),
     };
+
     return result;
   }, {});
+}
 
-  const allFiles = {
-    ...TEMPLATES[template].files,
-    ...files,
-  };
+// A runnable demo for MDX content: an editor with the snippet's files, and below it the
+// tests (for test templates or when a test file is active) or the rendered preview.
+// Files the snippet doesn't define come from the surrounding SandpackBaseProvider.
+export function Sandpack(props: SandpackProps) {
+  const base = useSandpackBase();
+  const template = props.template ?? base.template ?? "react";
+  const { resolvedTheme } = useTheme();
+  const files = readFiles(props.children);
+  const visibleFiles = Object.keys(files).filter((file) => !files[file].hidden);
+  const activeFile = visibleFiles.find((file) => files[file].active) ?? visibleFiles[0];
+  const isTests = "mode" in TEMPLATES[template] || visibleFiles.some((file) => file.includes(".test."));
 
   return (
-    <div className="not-prose">
-      <SandpackRoot files={allFiles}>
-        <File template={template} showTabs={false} />
-      </SandpackRoot>
+    <div className="not-prose my-2 overflow-hidden rounded border">
+      <SandpackProvider
+        files={{ ...TEMPLATES[template].files, ...base.filesByTemplate?.[template], ...files }}
+        customSetup={template === "static" ? undefined : {}}
+        template={template === "static" ? "static" : undefined}
+        theme={resolvedTheme === "dark" ? "dark" : "light"}
+        options={{ visibleFiles, activeFile }}
+      >
+        <SandpackCodeEditor showTabs={visibleFiles.length > 1} wrapContent className="max-h-96 border-b" />
+        {isTests ? (
+          <SandpackTests className="h-80!" verbose />
+        ) : (
+          <SandpackPreview className="h-60!" showOpenInCodeSandbox={false} />
+        )}
+      </SandpackProvider>
     </div>
   );
 }

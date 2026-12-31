@@ -42,15 +42,14 @@ export async function getChallengeByPath(dir: string): Promise<Challenge> {
     editURL,
   } as any;
 
+  const solutionRaw = await getLocaleVariations(path.join(CHALLENGES_ROOT, dir, "solution.md"), [cleanUpReadme]);
+  const solution = {};
+
+  for (const locale of Object.keys(solutionRaw)) {
+    solution[locale] = (await bundleMarkdown(solutionRaw[locale])).code;
+  }
+
   if (info?.[DEFAULT_LOCALE]?.type === "quiz") {
-    const solutionRaw = await getLocaleVariations(path.join(CHALLENGES_ROOT, dir, "solution.md"), [cleanUpReadme]);
-
-    const solution = {};
-
-    for (const locale of Object.keys(solutionRaw)) {
-      solution[locale] = (await bundleMarkdown(solutionRaw[locale])).code;
-    }
-
     return {
       ...challenge,
       readme,
@@ -67,6 +66,7 @@ export async function getChallengeByPath(dir: string): Promise<Challenge> {
     ...challenge,
     templateFiles,
     answers: [],
+    solution,
     readme,
     readmeRaw,
     type: info?.en?.type || "question",

@@ -37,6 +37,8 @@ interface BaseChallengeAnswerProps {
 export interface Question extends BaseChallengeProps {
   templateFiles: Record<SupportedTemplates, Record<string, CodeFile>>;
   type: "question";
+  // step-by-step walkthrough from the challenge's optional solution.md, as bundled MDX per locale
+  solution?: Record<string, string>;
   answers?: (BaseChallengeAnswerProps & {
     files?: Record<string, CodeFile>;
     template: SupportedTemplates;
