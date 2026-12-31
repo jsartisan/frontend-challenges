@@ -1,5 +1,20 @@
 <Steps>
 
+<Step title="Plan it before you code">
+
+Try the challenge yourself first. If you're stuck, here's the idea in plain words, with no code yet.
+
+`classNames` looks at each argument and decides which class names it contributes:
+
+- A **string or number** is a class name as it is.
+- An **object** contributes each key whose value is truthy.
+- An **array** can hold any of these, even more arrays, so treat its items exactly like arguments.
+- **Anything else** (`null`, `false`, `undefined` and so on) contributes nothing.
+
+Collect the names in a list and join them with spaces. The steps below build this one input type at a time, and the tests show your progress.
+
+</Step>
+
 <Step title="Keep strings and numbers">
 
 Start with the simplest inputs. Collect every argument into a `classes` array and join it with spaces at the end.

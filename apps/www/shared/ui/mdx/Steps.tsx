@@ -1,8 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { createContext, useContext, useRef, useState } from "react";
 
 import { Button } from "~/components/ui";
+
+// Each step's demo records its files here, so the next step's demo can highlight what changed.
+type StepContextValue = { index: number; filesByStep: Map<number, Record<string, string>> };
+
+const StepContext = createContext<StepContextValue | null>(null);
+
+// Records this step's files and returns the files of the closest earlier step that had a demo.
+// Steps render in order, so earlier steps have recorded theirs by the time a later one renders.
+export function usePreviousStepFiles(files: Record<string, string>) {
+  const step = useContext(StepContext);
+
+  if (!step) return undefined;
+
+  step.filesByStep.set(step.index, files);
+
+  for (let index = step.index - 1; index >= 0; index--) {
+    const previous = step.filesByStep.get(index);
+    if (previous) return previous;
+  }
+
+  return undefined;
+}
 
 type StepProps = {
   title: string;
@@ -22,6 +44,7 @@ type StepsProps = {
 export function Steps(props: StepsProps) {
   const steps = React.Children.toArray(props.children).filter((child) => React.isValidElement<StepProps>(child));
   const [shown, setShown] = useState(1);
+  const filesByStep = useRef(new Map<number, Record<string, string>>()).current;
   const next = steps[shown];
 
   return (
@@ -31,7 +54,7 @@ export function Steps(props: StepsProps) {
           <h2 className="font-mono text-base font-semibold">
             <span className="text-muted-foreground">Step {index + 1}.</span> {step.props.title}
           </h2>
-          {step}
+          <StepContext.Provider value={{ index, filesByStep }}>{step}</StepContext.Provider>
         </section>
       ))}
       {next && (

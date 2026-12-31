@@ -1,5 +1,17 @@
 <Steps>
 
+<Step title="Plan it before you code">
+
+Try the challenge yourself first. If you're stuck, here's the idea in plain words, with no code yet.
+
+A stopwatch only needs to remember two things: how much time has passed, and whether it's running. The screen shows the time and picks the button label from those two values.
+
+While it runs, something has to update the time many times per second. In the browser that's `setInterval`. Starting creates the interval, stopping clears it, and reset stops it and sets the time back to zero.
+
+The steps below build the display first, then the ticking, then the finishing touches.
+
+</Step>
+
 <Step title="Model the state and format the time">
 
 The stopwatch needs two pieces of state: how many milliseconds have passed, and whether it is running. Everything on screen comes from those two values.

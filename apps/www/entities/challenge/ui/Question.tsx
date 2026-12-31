@@ -110,7 +110,7 @@ function QuestionInner(props: QuestionInnerProps) {
                     {
                       title: "Solution",
                       id: "solution",
-                      children: <SolutionWalkthrough challenge={challenge} solution={solution} />,
+                      children: <SolutionWalkthrough challenge={challenge} solution={solution} template={template} />,
                     },
                   ]
                 : []),
